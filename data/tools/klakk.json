@@ -1,0 +1,14 @@
+{
+  "name": "Klakk",
+  "slug": "klakk",
+  "url": "https://tryklakk.com/en/download/",
+  "tagline": "Hear mechanical keyboard sounds as you type on a Mac or Windows PC.",
+  "description": "Klakk adds typing sounds to the keyboard you already use. Compare 14 sound packs in your browser, then adjust the volume in the desktop app. With headphones, you can hear the added clicks without playing them through your speakers. The website editions each include a three-day trial from first launch. Mac and Windows licenses are sold separately for US$6.99 each plus applicable tax. Each license covers up to three devices on the same platform.",
+  "category": "Utilities",
+  "pricing": "Paid",
+  "open_source": false,
+  "repo_url": "",
+  "tags": ["keyboard", "typing", "sound", "macos", "windows"],
+  "featured": false,
+  "submitted_at": "2026-12-12"
+}
