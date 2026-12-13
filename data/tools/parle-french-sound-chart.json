@@ -1,0 +1,13 @@
+{
+  "name": "Parle French Sound Chart",
+  "slug": "parle-french-sound-chart",
+  "url": "https://getparle.app/french-sound-chart/",
+  "tagline": "Look up 35 French sounds by spelling or IPA and listen to examples in your browser.",
+  "description": "A free browser reference for beginner French learners who want to connect written spellings with sounds. Search by spelling, example word, or IPA. Open an entry to hear its reference audio, see example spellings, and find related practice. The chart serves as a listening and pronunciation reference for self-study or lesson preparation.",
+  "category": "Education",
+  "pricing": "Free",
+  "open_source": false,
+  "tags": ["french", "pronunciation", "ipa", "audio", "language-learning"],
+  "featured": false,
+  "submitted_at": "2026-12-13"
+}
