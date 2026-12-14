@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Go
         uses: actions/setup-go@v5
@@ -31,18 +33,29 @@ jobs:
 
       - name: Submit URLs to IndexNow
         env:
+          EVENT_NAME: ${{ github.event_name }}
           INDEXNOW_HOST: vane.toolsaid.com
           INDEXNOW_KEY: d14b7ea84424455a8f006e42eb6e6dec
         run: |
           node << 'EOF'
+          const { execSync } = require("child_process");
           const fs = require("fs");
 
           const host = process.env.INDEXNOW_HOST;
           const key = process.env.INDEXNOW_KEY;
+          const eventName = process.env.EVENT_NAME || "";
           const keyLocation = `https://${host}/${key}.txt`;
 
           function sleep(ms) {
             return new Promise((resolve) => setTimeout(resolve, ms));
+          }
+
+          function slugify(s) {
+            return String(s || "")
+              .toLowerCase()
+              .trim()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-+|-+$/g, "");
           }
 
           async function waitForLiveKeyFile() {
@@ -73,18 +86,76 @@ jobs:
             process.exit(1);
           }
 
-          async function run() {
-            await waitForLiveKeyFile();
+          function collectUrls(sitemapSet) {
+            if (eventName === "workflow_dispatch") {
+              return { mode: "full", urls: Array.from(sitemapSet) };
+            }
 
+            let changed = [];
+            try {
+              const rawDiff = execSync("git diff --name-only HEAD~1 HEAD", { encoding: "utf8" });
+              changed = rawDiff
+                .split(/\r?\n/)
+                .map((l) => l.trim())
+                .filter(Boolean);
+            } catch (err) {
+              console.warn(`git diff HEAD~1 HEAD unavailable (${err.message}); falling back to full sitemap.`);
+              return { mode: "full", urls: Array.from(sitemapSet) };
+            }
+
+            if (changed.length === 0) {
+              return { mode: "delta", urls: [] };
+            }
+
+            const touchesGlobalTemplateOrBuilder = changed.some(
+              (f) => f.startsWith("templates/") || f.startsWith("cmd/build/")
+            );
+            if (touchesGlobalTemplateOrBuilder) {
+              return { mode: "full", urls: Array.from(sitemapSet) };
+            }
+
+            const delta = new Set([`https://${host}/`, `https://${host}/changelog/`]);
+            for (const file of changed) {
+              const m = file.match(/^data\/tools\/([a-z0-9-]+)\.json$/);
+              if (!m) continue;
+              const slug = m[1];
+              delta.add(`https://${host}/tool/${slug}/`);
+              if (fs.existsSync(file)) {
+                try {
+                  const tool = JSON.parse(fs.readFileSync(file, "utf8"));
+                  const catSlug = slugify(tool.category);
+                  if (catSlug) {
+                    delta.add(`https://${host}/category/${catSlug}/`);
+                  }
+                } catch (e) {
+                  // Ignore malformed/deleted JSON during diff inspection
+                }
+              }
+            }
+
+            const filtered = Array.from(delta).filter((u) => sitemapSet.has(u));
+            return { mode: "delta", urls: filtered };
+          }
+
+          async function run() {
             const sitemap = fs.readFileSync("dist/sitemap.xml", "utf8");
             const matches = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)];
-            const urlList = [...new Set(matches.map((m) => m[1].trim()).filter(Boolean))];
+            const sitemapSet = new Set(matches.map((m) => m[1].trim()).filter(Boolean));
 
-            if (urlList.length === 0) {
+            if (sitemapSet.size === 0) {
               console.error("No <loc> URLs found in dist/sitemap.xml.");
               process.exit(1);
             }
 
+            const { mode, urls: urlList } = collectUrls(sitemapSet);
+            if (urlList.length === 0) {
+              console.log(`IndexNow (${mode}): 0 eligible URLs changed. Skipping submission.`);
+              return;
+            }
+
+            await waitForLiveKeyFile();
+
+            console.log(`Submitting ${urlList.length} URL(s) in ${mode} mode.`);
             const res = await fetch("https://api.indexnow.org/indexnow", {
               method: "POST",
               headers: {
@@ -100,7 +171,7 @@ jobs:
             });
 
             if (res.status === 200 || res.status === 202) {
-              console.log(`IndexNow accepted ${urlList.length} URLs (HTTP ${res.status}).`);
+              console.log(`IndexNow accepted ${urlList.length} URLs in ${mode} mode (HTTP ${res.status}).`);
               return;
             }
 

@@ -544,7 +544,7 @@
       if (params.get("verified") === "1" || params.get("verified") === "true") {
         state.verified = true;
       }
-      if (params.get("saved") === "1" || params.get("saved") === "true") {
+      if (params.get("saved") === "1" || params.get("saved") === "true" || window.location.hash === "#saved") {
         state.saved = true;
       }
       if (params.has("shelf")) {
@@ -1084,6 +1084,15 @@
       });
     }
 
+    window.addEventListener("hashchange", function () {
+      if (window.location.hash === "#saved") {
+        state.saved = true;
+        state.shelf = [];
+        state.page = 1;
+        applyFilters(false);
+      }
+    });
+
     if (shareShelfBtn) {
       shareShelfBtn.addEventListener("click", function () {
         var slugs = Array.from(loadSavedSlugs());
@@ -1463,7 +1472,7 @@
       { title: "Contact & Support", subtitle: "Updates, removals, or feedback", url: "/contact/" },
       { title: "Top Open-Source Leaderboard", subtitle: "Most starred projects ranked by stars", url: "/top/" },
       { title: "Verified Tools", subtitle: "Tools with verified ToolVane backlinks", url: "/?verified=1" },
-      { title: "My Saved Shelf", subtitle: "View bookmarked tools", url: "/?saved=1" },
+      { title: "My Saved Shelf", subtitle: "View bookmarked tools", url: "/#saved" },
     ];
 
     function setActive(index) {

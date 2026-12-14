@@ -701,7 +701,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 	site := SiteConfig{
 		Name:          "ToolVane",
 		Tagline:       "Git-Based Open-Source Tool Directory",
-		Description:   "Discover curated free, open-source, and privacy-first developer tools submitted via GitHub Pull Requests.",
+		Description:   "Discover curated free, open-source, and privacy-first developer, AI, DevOps, and design tools submitted and vetted via GitHub Pull Requests.",
 		BaseURL:       cfg.BaseURL,
 		RepoURL:       cfg.RepoURL,
 		AssetVersion:  computeFileVersion(filepath.Join(cfg.StaticDir, "app.js")),
@@ -743,7 +743,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 				fmt.Sprintf("ToolVane — Developer Tools Directory (Page %d of %d)", page, totalPages),
 				fmt.Sprintf("Developer Tools Directory (Page %d of %d) | ToolVane", page, totalPages),
 			)
-			pageDesc = fmt.Sprintf("Browse page %d of %d in the ToolVane directory of curated free and open-source developer tools.", page, totalPages)
+			pageDesc = fmt.Sprintf("Browse page %d of %d in the ToolVane directory of curated free, open-source, and privacy-first developer tools with GitHub stats and alternatives.", page, totalPages)
 			outPath = filepath.Join(cfg.OutDir, "page", fmt.Sprintf("%d", page), "index.html")
 		}
 
@@ -821,7 +821,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 				),
 				Description:  fitToolMetaDesc(tool),
 				CanonicalURL: tool.CanonicalURL,
-				OGType:       "article",
+				OGType:       "website",
 				OGImage:      ogImageURL,
 				OGImageAlt:   fmt.Sprintf("%s on ToolVane", tool.Name),
 				Robots:       defaultRobots,
@@ -930,7 +930,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 				),
 				Description:  cmp.Description,
 				CanonicalURL: cmp.CanonicalURL,
-				OGType:       "article",
+				OGType:       "website",
 				OGImage:      ogImageURL,
 				OGImageAlt:   fmt.Sprintf("%s vs %s on ToolVane", cmp.ToolA.Name, cmp.ToolB.Name),
 				Robots:       defaultRobots,
@@ -985,7 +985,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 						fmt.Sprintf("%s (%d Tools) | ToolVane", s.Name, s.Count),
 						fmt.Sprintf("%s | ToolVane", s.Name),
 					),
-					Description: s.Description,
+					Description:  ensureMinMetaDesc(s.Description, " Save or share this complete developer stack on ToolVane."),
 					CanonicalURL: s.CanonicalURL,
 					OGType:       "website",
 					OGImage:      ogImageURL,
@@ -1051,7 +1051,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 				fmt.Sprintf("Changelog — New Tools (%d Listed) | ToolVane", len(tools)),
 				"Changelog — New Tools Timeline | ToolVane",
 			),
-			Description: "Chronological timeline of all developer, AI, DevOps, design, and productivity tools added to ToolVane.",
+			Description:  "Chronological timeline of all developer, AI, DevOps, security, design, and productivity tools recently added and verified on ToolVane.",
 			CanonicalURL: site.BaseURL + "/changelog/",
 			OGType:       "website",
 			OGImage:      ogImageURL,
@@ -1151,7 +1151,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 		Site: site,
 		Meta: PageMeta{
 			Title:        fmt.Sprintf("Browse Tools by Tag (%d Topic Tags) | ToolVane", len(tags)),
-			Description:  "Discover curated tools grouped by technology, self-hosting, workflow, and architecture tags.",
+			Description:  "Discover curated free and open-source developer tools grouped by technology, self-hosting, workflow, privacy, and architecture topic tags.",
 			CanonicalURL: site.BaseURL + "/tags/",
 			OGType:       "website",
 			OGImage:      ogImageURL,
@@ -1201,7 +1201,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 			badge:       fmt.Sprintf("%d Free & Open-Source Picks", len(freeTools)),
 			heading:     "Best Free & Zero-Cost Tools",
 			title:       fitTitle(fmt.Sprintf("Best Free & Zero-Cost Dev Tools (%d) | ToolVane", len(freeTools)), "Best Free Developer Tools | ToolVane"),
-			description: "Zero-cost web utilities, open-source software, and developer tools you can use without paid subscriptions.",
+			description: "Zero-cost web utilities, open-source software, and privacy-first developer tools you can run instantly without paid subscriptions.",
 			items:       freeTools,
 		},
 	}
@@ -1320,7 +1320,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 			schemaType:  "WebPage",
 			breadcrumb:  "Terms of Use",
 			title:       "Terms of Use & Open-Source Guidelines | ToolVane",
-			description: "Terms, MIT open-source license scope, submission rules, and trademark guidelines for using ToolVane.",
+			description: "Terms of use, MIT open-source license scope, directory submission rules, verification policy, and trademark guidelines for ToolVane.",
 		},
 		{
 			tmpl:        tmpls.Contact,
@@ -1328,7 +1328,7 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 			schemaType:  "ContactPage",
 			breadcrumb:  "Contact",
 			title:       "Contact & Listing Support | ToolVane",
-			description: "Submit a tool, update or remove an existing listing, request verification help, or report bugs on ToolVane.",
+			description: "Submit a new developer tool, update or remove an existing directory listing, request badge verification help, or report bugs on ToolVane.",
 		},
 	}
 
@@ -2097,21 +2097,22 @@ func categoryDescription(name string, count int) string {
 	case "developer-tools":
 		return fmt.Sprintf("Explore %d curated developer tools including formatters, API clients, token debuggers, and code generators built for speed and privacy.", count)
 	case "productivity":
-		return fmt.Sprintf("Discover %d privacy-first productivity tools for typing mastery, PDF workflows, and distraction-free daily work.", count)
+		return fmt.Sprintf("Discover %d privacy-first productivity tools for typing mastery, PDF workflows, notes, and distraction-free daily work.", count)
 	case "design":
-		return fmt.Sprintf("Browse %d visual design, CSS layout, diagramming, and AI image tools to speed up your frontend workflow.", count)
+		return fmt.Sprintf("Browse %d visual design, CSS layout, diagramming, image editing, and vector tools built to speed up your frontend workflow.", count)
 	case "analytics":
-		return fmt.Sprintf("Compare %d SEO audit and web analytics utilities to inspect metadata, structured data, and site performance.", count)
+		return fmt.Sprintf("Compare %d SEO audit and privacy-first web analytics utilities to inspect metadata, structured data, and site performance.", count)
 	case "utilities":
-		return fmt.Sprintf("Access %d lightweight browser utilities for instant QR generation, encoding, and everyday web tasks.", count)
+		return fmt.Sprintf("Access %d lightweight browser utilities for instant QR generation, file conversion, encoding, and fast everyday web tasks.", count)
 	case "ai-ml":
-		return fmt.Sprintf("Run %d local AI and machine learning tools to host open-weight LLMs and chat interfaces with full privacy.", count)
+		return fmt.Sprintf("Run %d local AI and machine learning tools to host open-weight LLMs, RAG workspaces, and chat interfaces with full privacy.", count)
 	case "devops":
 		return fmt.Sprintf("Deploy and manage infrastructure with %d open-source DevOps platforms, reverse proxies, and self-hosting tools.", count)
 	case "security-privacy":
-		return fmt.Sprintf("Protect credentials, vaults, and encrypted files with %d open-source security and privacy tools.", count)
+		return fmt.Sprintf("Protect credentials, password vaults, photos, and encrypted files with %d privacy-first security tools audited on ToolVane.", count)
 	default:
-		return fmt.Sprintf("Browse %d curated %s tools vetted and compiled on ToolVane.", count, name)
+		unit := pluralize(count, "tool", "tools")
+		return trimMetaDesc(fmt.Sprintf("Browse %d curated free and open-source %s %s vetted for privacy, pricing, and alternatives on ToolVane.", count, name, unit), 158)
 	}
 }
 
@@ -2138,11 +2139,6 @@ func buildIndexJSONLD(site SiteConfig, tools []Tool) (template.HTML, error) {
 				"url":           site.BaseURL + "/",
 				"publisher": map[string]any{
 					"@id": site.BaseURL + "/#organization",
-				},
-				"potentialAction": map[string]any{
-					"@type":       "SearchAction",
-					"target":      site.BaseURL + "/?q={search_term_string}",
-					"query-input": "required name=search_term_string",
 				},
 			},
 			{
@@ -2811,17 +2807,25 @@ func trimMetaDesc(s string, max int) string {
 func fitToolMetaDesc(tool Tool) string {
 	tagline := strings.TrimSpace(tool.Tagline)
 	n := utf8.RuneCountInString(tagline)
-	if n >= 70 && n <= 160 {
+	if n >= 110 && n <= 160 {
 		return tagline
 	}
-	if n < 70 {
-		expanded := fmt.Sprintf("%s Discover %s (%s) on ToolVane.", tagline, tool.Name, tool.Pricing)
-		if utf8.RuneCountInString(expanded) < 70 {
-			expanded = fmt.Sprintf("%s Explore %s (%s %s tool) on ToolVane.", tagline, tool.Name, tool.Pricing, tool.Category)
+	if n < 110 {
+		expanded := fmt.Sprintf("%s Explore %s (%s) pricing, features, and alternatives on ToolVane.", tagline, tool.Name, tool.Pricing)
+		if utf8.RuneCountInString(expanded) < 110 {
+			expanded = fmt.Sprintf("%s Explore %s (%s %s tool) pricing, alternatives, and reviews on ToolVane.", tagline, tool.Name, tool.Pricing, tool.Category)
 		}
 		return trimMetaDesc(expanded, 158)
 	}
 	return trimMetaDesc(tagline, 158)
+}
+
+func ensureMinMetaDesc(desc, extra string) string {
+	d := strings.TrimSpace(desc)
+	if utf8.RuneCountInString(d) >= 110 {
+		return trimMetaDesc(d, 158)
+	}
+	return trimMetaDesc(d+extra, 158)
 }
 
 func schemaApplicationCategory(category string) string {
@@ -2875,6 +2879,11 @@ func schemaOperatingSystem(tool Tool) string {
 }
 
 func buildToolJSONLD(site SiteConfig, tool Tool) (template.HTML, error) {
+	var sameAs any = tool.URL
+	if tool.RepoURL != "" {
+		sameAs = []string{tool.URL, tool.RepoURL}
+	}
+
 	app := map[string]any{
 		"@type":               "SoftwareApplication",
 		"@id":                 tool.CanonicalURL + "#software",
@@ -2884,7 +2893,7 @@ func buildToolJSONLD(site SiteConfig, tool Tool) (template.HTML, error) {
 		"applicationCategory": schemaApplicationCategory(tool.Category),
 		"operatingSystem":     schemaOperatingSystem(tool),
 		"datePublished":       tool.SubmittedAt,
-		"sameAs":              tool.URL,
+		"sameAs":              sameAs,
 		"keywords":            strings.Join(tool.Tags, ", "),
 		"isAccessibleForFree": tool.Pricing == "Free" || tool.Pricing == "Open Source" || tool.Pricing == "Freemium",
 		"publisher": map[string]any{
@@ -2893,10 +2902,7 @@ func buildToolJSONLD(site SiteConfig, tool Tool) (template.HTML, error) {
 			"url":   site.BaseURL + "/",
 		},
 	}
-	if tool.RepoURL != "" {
-		app["codeRepository"] = tool.RepoURL
-	}
-	if tool.Pricing == "Free" || tool.Pricing == "Open Source" {
+	if tool.Pricing == "Free" || tool.Pricing == "Open Source" || tool.Pricing == "Freemium" {
 		app["offers"] = map[string]any{
 			"@type":         "Offer",
 			"price":         "0",
