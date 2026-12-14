@@ -1,5 +1,5 @@
 {
-  "name": "ToolsAid AI Background Remover",
+  "name": "AI Background Remover",
   "slug": "toolsaid-background-remover",
   "url": "https://toolsaid.com/image-background-remover",
   "tagline": "Remove image backgrounds free online with local AI, zero sign-up, and HD transparent PNG export.",
@@ -8,6 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
+  "logo": "https://vane.toolsaid.com/static/logos/toolsaid-background-remover.svg",
   "tags": ["ai", "image", "background-remover", "png"],
   "alternatives_to": ["Remove.bg"],
   "featured": false,

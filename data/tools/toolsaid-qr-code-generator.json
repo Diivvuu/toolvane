@@ -1,5 +1,5 @@
 {
-  "name": "ToolsAid QR Code Generator",
+  "name": "QR Code Generator",
   "slug": "toolsaid-qr-code-generator",
   "url": "https://toolsaid.com/qr-code-generator",
   "tagline": "Free custom QR code generator with logo support, custom colors, frames, and crisp SVG export.",
@@ -8,6 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
+  "logo": "https://vane.toolsaid.com/static/logos/toolsaid-qr-code-generator.svg",
   "tags": ["qr-code", "svg", "generator", "utility"],
   "featured": false,
   "submitted_at": "2026-11-20"

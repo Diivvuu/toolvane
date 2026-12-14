@@ -1,6 +1,6 @@
 {
-  "name": "ToolsAid SQL Playground",
-  "slug": "toolsaid-sql-query-playground",
+  "name": "SQL Query Playground",
+  "slug": "sql-query-playground",
   "url": "https://toolsaid.com/sql-query-playground",
   "tagline": "Free in-browser SQL playground and SQLite WASM editor for running and testing queries with zero uploads.",
   "description": "Run, test, and practice SQL queries directly in your browser using instant WebAssembly SQLite execution with zero latency, no account required, and complete client-side privacy.",
@@ -8,7 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
-  "logo": "https://toolsaid.com/static/img/quickdev.png",
+  "logo": "https://vane.toolsaid.com/static/logos/sql-query-playground.svg",
   "tags": ["sql", "sqlite", "database", "wasm", "developer"],
   "alternatives_to": ["DataGrip", "TablePlus"],
   "featured": false,

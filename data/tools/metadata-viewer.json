@@ -1,6 +1,6 @@
 {
-  "name": "ToolsAid Metadata Viewer",
-  "slug": "toolsaid-metadata-viewer",
+  "name": "Metadata Viewer",
+  "slug": "metadata-viewer",
   "url": "https://toolsaid.com/metadata-viewer",
   "tagline": "Inspect EXIF, GPS coordinates, camera telemetry, AI prompts, hex headers, and PDF metadata locally in your browser.",
   "description": "Free client-side Metadata and EXIF Viewer to inspect GPS tags, camera telemetry, embedded AI generation prompts, container bytes, hex headers, and PDF edit history with zero file uploads.",
@@ -8,7 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
-  "logo": "https://toolsaid.com/static/img/quickdev.png",
+  "logo": "https://vane.toolsaid.com/static/logos/metadata-viewer.svg",
   "tags": ["metadata", "exif", "privacy", "forensics", "pdf"],
   "alternatives_to": ["ExifTool"],
   "featured": false,

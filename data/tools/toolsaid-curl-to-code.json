@@ -1,5 +1,5 @@
 {
-  "name": "ToolsAid cURL to Code",
+  "name": "cURL to Code",
   "slug": "toolsaid-curl-to-code",
   "url": "https://toolsaid.com/curl-to-code",
   "tagline": "Convert cURL commands to Fetch, Axios, Python, Go, PHP, Rust, Java, and C# privately.",
@@ -8,6 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
+  "logo": "https://vane.toolsaid.com/static/logos/toolsaid-curl-to-code.svg",
   "tags": ["curl", "http", "api", "codegen"],
   "featured": false,
   "submitted_at": "2026-11-25"

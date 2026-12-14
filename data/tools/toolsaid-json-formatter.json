@@ -1,13 +1,14 @@
 {
-  "name": "ToolsAid JSON Formatter",
+  "name": "JSON Formatter",
   "slug": "toolsaid-json-formatter",
   "url": "https://toolsaid.com/json-formatter",
   "tagline": "Beautify, validate, and minify JSON instantly in your browser with 100% client-side privacy.",
-  "description": "ToolsAid JSON Formatter lets developers format, validate syntax, and minify JSON payloads directly in the browser with zero server uploads or tracking.",
+  "description": "JSON Formatter lets developers format, validate syntax, and minify JSON payloads directly in the browser with zero server uploads or tracking.",
   "category": "Developer Tools",
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
+  "logo": "https://vane.toolsaid.com/static/logos/toolsaid-json-formatter.svg",
   "tags": ["json", "formatter", "validator", "minify"],
   "featured": false,
   "submitted_at": "2026-11-27"

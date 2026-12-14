@@ -1,5 +1,5 @@
 {
-  "name": "ToolsAid PDF Merger",
+  "name": "PDF Merger",
   "slug": "toolsaid-pdf-merger",
   "url": "https://toolsaid.com/pdf-merger",
   "tagline": "Combine multiple PDF files securely in your browser with drag-and-drop reordering and zero uploads.",
@@ -8,6 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
+  "logo": "https://vane.toolsaid.com/static/logos/toolsaid-pdf-merger.svg",
   "tags": ["pdf", "merge", "document", "privacy"],
   "alternatives_to": ["Adobe Acrobat", "Smallpdf"],
   "featured": false,

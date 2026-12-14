@@ -1,5 +1,5 @@
 {
-  "name": "ToolsAid SEO Checker",
+  "name": "SEO Checker",
   "slug": "toolsaid-seo-checker",
   "url": "https://toolsaid.com/seo-checker",
   "tagline": "Instant on-page SEO audit for title tags, meta descriptions, headings, Open Graph, and schema.",
@@ -8,6 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
+  "logo": "https://vane.toolsaid.com/static/logos/toolsaid-seo-checker.svg",
   "tags": ["seo", "audit", "opengraph", "schema"],
   "featured": false,
   "submitted_at": "2026-11-21"

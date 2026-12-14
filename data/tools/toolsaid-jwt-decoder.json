@@ -1,5 +1,5 @@
 {
-  "name": "ToolsAid JWT Decoder",
+  "name": "JWT Decoder",
   "slug": "toolsaid-jwt-decoder",
   "url": "https://toolsaid.com/jwt-decoder",
   "tagline": "Free JWT decoder and debugger to securely inspect token headers and payload claims locally.",
@@ -8,6 +8,7 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
+  "logo": "https://vane.toolsaid.com/static/logos/toolsaid-jwt-decoder.svg",
   "tags": ["jwt", "auth", "security", "debugger"],
   "featured": false,
   "submitted_at": "2026-11-26"

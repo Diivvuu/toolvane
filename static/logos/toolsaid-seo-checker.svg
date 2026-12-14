@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="g-seo" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g-seo)"/>
+  <rect x="17" y="34" width="6" height="13" rx="2" fill="#FFFFFF"/>
+  <rect x="29" y="27" width="6" height="20" rx="2" fill="#FFFFFF"/>
+  <rect x="41" y="19" width="6" height="28" rx="2" fill="#FFFFFF"/>
+  <path d="M18 27l10-8 7 4 10-7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
