@@ -1,0 +1,16 @@
+{
+  "name": "ToolsAid Sign PDF",
+  "slug": "toolsaid-sign-pdf",
+  "url": "https://toolsaid.com/sign-pdf",
+  "tagline": "Sign PDF documents free in your browser—draw, type, or upload signatures with zero watermarks or uploads.",
+  "description": "Add electronic signatures, dates, text, checkmarks, and stamps to PDF files locally in your browser with 100% client-side privacy, zero sign-up, and watermark-free downloads.",
+  "category": "Productivity",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "logo": "https://toolsaid.com/static/img/quickdev.png",
+  "tags": ["pdf", "signature", "productivity", "privacy"],
+  "alternatives_to": ["Adobe Acrobat", "Smallpdf", "DocuSign"],
+  "featured": false,
+  "submitted_at": "2026-12-15"
+}

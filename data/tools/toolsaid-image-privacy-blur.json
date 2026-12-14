@@ -1,0 +1,16 @@
+{
+  "name": "ToolsAid Image Privacy Blur",
+  "slug": "toolsaid-image-privacy-blur",
+  "url": "https://toolsaid.com/image-privacy-blur",
+  "tagline": "Blur, pixelate, or blackout faces, text, and sensitive photo details locally in your browser while stripping EXIF.",
+  "description": "Censor faces, license plates, and private details in JPG, PNG, and WebP images right inside your browser with zero server uploads. Automatically strips EXIF metadata before export.",
+  "category": "Security & Privacy",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "logo": "https://toolsaid.com/static/img/quickdev.png",
+  "tags": ["privacy", "image", "blur", "exif", "security"],
+  "alternatives_to": ["Adobe Photoshop"],
+  "featured": false,
+  "submitted_at": "2026-12-15"
+}
