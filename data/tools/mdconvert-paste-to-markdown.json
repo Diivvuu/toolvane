@@ -1,0 +1,19 @@
+{
+  "name": "MD Convert – Paste to Markdown",
+  "slug": "mdconvert-paste-to-markdown",
+  "url": "https://mdconvert.net/paste-to-markdown",
+  "tagline": "Turn copied web headings, lists, links, and simple tables into Markdown in your browser.",
+  "description": "For documentation writers and developers who need editable Markdown from copied web content. Paste rich text from a web page, then copy or download the resulting Markdown. Conversion runs in the browser without uploading the pasted content. Plain-text pastes preserve text and line breaks rather than reconstructing formatting.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "markdown",
+    "clipboard",
+    "documentation",
+    "converter"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-14"
+}
