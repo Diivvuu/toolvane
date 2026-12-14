@@ -1,0 +1,21 @@
+{
+  "name": "Hearl",
+  "slug": "hearl",
+  "url": "https://hearl.org",
+  "tagline": "Track every post about your product from X, Reddit and Hacker News to resolution",
+  "description": "I am the maintainer of Hearl (io-oi-ai). Hearl collects public posts about your product from X, Reddit and Hacker News, judges relevance and urgency with AI, and gives each conversation one owner, a due date and an outcome. Work the inbox from the terminal (npx hearl), an MCP server or an agent skill; Hearl never posts publicly. The CLI, MCP bridge and skill are MIT licensed on GitHub. Free plan available.",
+  "category": "Developer Tools",
+  "pricing": "Freemium",
+  "open_source": true,
+  "repo_url": "https://github.com/io-oi-ai/hearl",
+  "tags": [
+    "social listening",
+    "hacker news",
+    "reddit",
+    "mcp",
+    "cli",
+    "agents"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-14"
+}
