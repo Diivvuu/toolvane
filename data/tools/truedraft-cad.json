@@ -1,0 +1,30 @@
+{
+  "name": "TrueDraft CAD",
+  "slug": "truedraft-cad",
+  "url": "https://www.truedraftcad.com",
+  "tagline": "Open-source browser 2D/3D architectural floor plan CAD studio with AI sketch tracing and DXF/STL export.",
+  "description": "TrueDraft CAD is a free, zero-signup browser 2D/3D floor plan studio built with SvelteKit, Three.js, and TypeScript under GNU AGPL-3.0. Draw multi-story walls, doors, windows, stairs, and fixtures, import AutoCAD .DXF files or multi-page PDF underlays, trace hand-drawn sketches with AI, inspect real-time 3D models and area/wall takeoffs, and export blueprint PDFs, .DXF, .OBJ, and watertight 3D-printable .STL files.",
+  "category": "Design",
+  "pricing": "Freemium",
+  "open_source": true,
+  "repo_url": "https://github.com/truedraftcad/truedraft-cad",
+  "logo": "https://www.truedraftcad.com/icon-512.png",
+  "tags": [
+    "cad",
+    "floor-plan",
+    "architecture",
+    "3d-printing",
+    "dxf",
+    "open-source"
+  ],
+  "alternatives_to": [
+    "AutoCAD",
+    "Floorplanner",
+    "RoomSketcher",
+    "Planner 5D",
+    "SmartDraw",
+    "SketchUp"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-14"
+}
