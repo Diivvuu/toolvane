@@ -6,8 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: "Issue number to process into a PR (e.g. 41)"
-        required: true
+        description: "Issue number to process, or 'all' for all open [Tool]: issues"
+        required: false
+        default: "all"
         type: string
 
 permissions:
@@ -16,7 +17,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: issue-to-pr-${{ github.event.inputs.issue_number || github.event.issue.number }}
+  group: issue-to-pr-${{ github.event.inputs.issue_number || github.event.issue.number || 'all' }}
   cancel-in-progress: false
 
 jobs:
@@ -29,377 +30,26 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
           go-version: "1.22"
 
-      - name: Load issue details & ensure label
-        id: issue
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Process tool submission issue(s)
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_ISSUE: ${{ github.event.inputs.issue_number }}
           EVENT_ISSUE_NUMBER: ${{ github.event.issue.number }}
           EVENT_ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          EVENT_ISSUE_TITLE: ${{ github.event.issue.title }}
           EVENT_ISSUE_BODY: ${{ github.event.issue.body }}
-        run: |
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            if ! [[ "$INPUT_ISSUE" =~ ^[0-9]+$ ]]; then
-              echo "Invalid issue_number input: $INPUT_ISSUE" >&2
-              exit 1
-            fi
-            gh issue view "$INPUT_ISSUE" --json number,body,author > /tmp/issue.json
-            node << 'EOF'
-            const fs = require("fs");
-            const data = JSON.parse(fs.readFileSync("/tmp/issue.json", "utf8"));
-            fs.writeFileSync("/tmp/issue-body.txt", data.body || "", "utf8");
-            const out = process.env.GITHUB_OUTPUT;
-            if (out) {
-              fs.appendFileSync(out, `number=${data.number}\n`);
-              fs.appendFileSync(out, `author=${(data.author && data.author.login) || ""}\n`);
-            }
-            EOF
-            ISSUE_NUM=$(node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/issue.json","utf8"));console.log(d.number);')
-          else
-            node << 'EOF'
-            const fs = require("fs");
-            fs.writeFileSync("/tmp/issue-body.txt", process.env.EVENT_ISSUE_BODY || "", "utf8");
-            const out = process.env.GITHUB_OUTPUT;
-            if (out) {
-              fs.appendFileSync(out, `number=${process.env.EVENT_ISSUE_NUMBER}\n`);
-              fs.appendFileSync(out, `author=${process.env.EVENT_ISSUE_AUTHOR}\n`);
-            }
-            EOF
-            ISSUE_NUM="$EVENT_ISSUE_NUMBER"
-          fi
-
-          gh label create "tool-submission" --color "4F46E5" --description "Automated tool directory submission" --force || true
-          gh issue edit "$ISSUE_NUM" --add-label "tool-submission" || true
-
-      - name: Parse issue form into JSON file
-        id: parse
-        env:
-          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
-        run: |
-          node << 'EOF'
-          const fs = require("fs");
-          const path = require("path");
-
-          const body = fs.readFileSync("/tmp/issue-body.txt", "utf8");
-          const sections = {};
-          const parts = body.split(/^###\s+/m).slice(1);
-          for (const part of parts) {
-            const newlineIdx = part.search(/\r?\n/);
-            if (newlineIdx === -1) continue;
-            const heading = part.slice(0, newlineIdx).trim();
-            let value = part.slice(newlineIdx).trim();
-            if (value === "_No response_") value = "";
-            sections[heading] = value;
-          }
-
-          function fail(msg) {
-            fs.writeFileSync("/tmp/parse-error.txt", msg, "utf8");
-            process.exit(1);
-          }
-
-          const name = (sections["Tool Name"] || "").trim();
-          const slug = (sections["Slug"] || "").trim().toLowerCase();
-          const url = (sections["Website URL"] || "").trim();
-          const tagline = (sections["Tagline"] || "").trim();
-          const description = (sections["Description"] || "").trim();
-          const category = (sections["Category"] || "").trim();
-          const pricing = (sections["Pricing"] || "").trim();
-          const openSourceRaw = (sections["Open Source"] || "false").trim().toLowerCase();
-          const repoUrl = (sections["Repository URL"] || "").trim();
-          const tagsRaw = (sections["Tags"] || "").trim();
-          const altsRaw = (sections["Alternatives To"] || "").trim();
-          const verifyRaw = (sections["Instant Badge Verification"] || "").trim().toLowerCase();
-          const verifyRequested = verifyRaw.startsWith("yes");
-
-          if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-            fail(`Invalid slug "${slug}". Slug must match ^[a-z0-9]+(?:-[a-z0-9]+)*$ (lowercase letters, numbers, and hyphens only).`);
-          }
-
-          const targetPath = path.join("data", "tools", `${slug}.json`);
-          if (fs.existsSync(targetPath)) {
-            fail(`A tool with slug "${slug}" already exists at ${targetPath}.`);
-          }
-
-          const tags = tagsRaw
-            .split(",")
-            .map((t) => t.trim())
-            .filter(Boolean);
-
-          const alternativesTo = altsRaw
-            .split(",")
-            .map((a) => a.trim())
-            .filter(Boolean)
-            .slice(0, 6);
-
-          const payload = {
-            name,
-            slug,
-            url,
-            tagline,
-            description,
-            category,
-            pricing,
-            open_source: openSourceRaw === "true",
-            repo_url: repoUrl,
-            tags,
-          };
-          if (alternativesTo.length > 0) {
-            payload.alternatives_to = alternativesTo;
-          }
-          payload.featured = false;
-          payload.submitted_at = new Date().toISOString().slice(0, 10);
-
-          fs.writeFileSync(targetPath, JSON.stringify(payload, null, 2) + "\n", "utf8");
-
-          const outputFile = process.env.GITHUB_OUTPUT;
-          if (outputFile) {
-            fs.appendFileSync(outputFile, `slug=${slug}\n`);
-            fs.appendFileSync(outputFile, `tool_name=${name.replace(/[\r\n]+/g, " ")}\n`);
-            fs.appendFileSync(outputFile, `file_path=${targetPath}\n`);
-            fs.appendFileSync(outputFile, `tool_url=${url}\n`);
-            fs.appendFileSync(outputFile, `repo_url=${repoUrl}\n`);
-            fs.appendFileSync(outputFile, `verify_requested=${verifyRequested ? "true" : "false"}\n`);
-          }
-          EOF
-
-      - name: Comment parse error on issue
-        if: failure() && steps.parse.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
-        run: |
-          ERR_MSG=$(cat /tmp/parse-error.txt 2>/dev/null || echo "Could not parse the issue form fields.")
-          gh issue comment "$ISSUE_NUMBER" --body "Submission could not be processed:
-
-          \`\`\`
-          $ERR_MSG
-          \`\`\`
-
-          Please close this issue and submit again using the Tool Submission form."
-
-      - name: Validate tool schema with Go SSG
-        id: validate
-        run: |
-          set +e
-          OUTPUT=$(go run ./cmd/build --validate-only 2>&1)
-          STATUS=$?
-          set -e
-          echo "$OUTPUT"
-          if [ "$STATUS" -ne 0 ]; then
-            printf '%s\n' "$OUTPUT" > /tmp/validation-error.txt
-            exit "$STATUS"
-          fi
-
-      - name: Comment validation error on issue
-        if: failure() && steps.validate.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
-        run: |
-          ERR_MSG=$(cat /tmp/validation-error.txt 2>/dev/null || echo "Schema validation failed.")
-          gh issue comment "$ISSUE_NUMBER" --body "Schema validation failed for your submission:
-
-          \`\`\`
-          $ERR_MSG
-          \`\`\`
-
-          Please fix the details and open a new submission."
-
-      - name: Check optional instant badge verification
-        id: verify_badge
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TOOL_SLUG: ${{ steps.parse.outputs.slug }}
-          TOOL_URL: ${{ steps.parse.outputs.tool_url }}
-          REPO_URL: ${{ steps.parse.outputs.repo_url }}
-          VERIFY_REQUESTED: ${{ steps.parse.outputs.verify_requested }}
-        run: |
-          node << 'EOF'
-          const fs = require("fs");
-
-          function containsToolVaneBacklink(text, slug) {
-            if (!text) return false;
-            const lower = text.toLowerCase();
-            return (
-              lower.includes(`vane.toolsaid.com/tool/${slug.toLowerCase()}`) ||
-              lower.includes("vane.toolsaid.com/static/badge")
-            );
-          }
-
-          async function checkWebsite(url, slug) {
-            if (!url) return false;
-            try {
-              const res = await fetch(url, {
-                redirect: "follow",
-                signal: AbortSignal.timeout(10000),
-                headers: {
-                  "User-Agent": "ToolVane-BadgeVerifier/1.0 (+https://vane.toolsaid.com)",
-                  Accept: "text/html,application/xhtml+xml,*/*",
-                },
-              });
-              if (!res.ok) return false;
-              const html = await res.text();
-              return containsToolVaneBacklink(html, slug);
-            } catch (err) {
-              console.warn(`Website backlink check skipped/failed for ${slug}: ${err.message}`);
-              return false;
-            }
-          }
-
-          async function checkGitHubReadme(repoUrl, slug) {
-            const match = (repoUrl || "").trim().match(/^https:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git|\/)?$/i);
-            if (!match) return false;
-            const [, owner, repo] = match;
-            try {
-              const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, {
-                signal: AbortSignal.timeout(10000),
-                headers: {
-                  Accept: "application/vnd.github+json",
-                  Authorization: `Bearer ${process.env.GH_TOKEN}`,
-                  "User-Agent": "ToolVane-BadgeVerifier/1.0",
-                },
-              });
-              if (!res.ok) return false;
-              const data = await res.json();
-              if (!data.content) return false;
-              const decoded = Buffer.from(data.content, "base64").toString("utf8");
-              return containsToolVaneBacklink(decoded, slug);
-            } catch (err) {
-              console.warn(`README backlink check skipped/failed for ${slug}: ${err.message}`);
-              return false;
-            }
-          }
-
-          async function run() {
-            const slug = process.env.TOOL_SLUG;
-            const url = process.env.TOOL_URL;
-            const repoUrl = process.env.REPO_URL;
-            let source = "";
-
-            if (await checkWebsite(url, slug)) {
-              source = "website";
-            } else if (repoUrl && (await checkGitHubReadme(repoUrl, slug))) {
-              source = "github-readme";
-            }
-
-            if (source) {
-              const badgesPath = "data/verified-badges.json";
-              let badges = {};
-              if (fs.existsSync(badgesPath)) {
-                badges = JSON.parse(fs.readFileSync(badgesPath, "utf8"));
-              }
-              badges[slug] = {
-                verified: true,
-                source,
-                checked_at: new Date().toISOString().slice(0, 10),
-              };
-              const sorted = {};
-              for (const k of Object.keys(badges).sort()) {
-                sorted[k] = badges[k];
-              }
-              fs.writeFileSync(badgesPath, JSON.stringify(sorted, null, 2) + "\n", "utf8");
-              console.log(`Instant verification succeeded for ${slug} via ${source}`);
-            } else {
-              console.log(`No live backlink detected yet for ${slug} (verify_requested=${process.env.VERIFY_REQUESTED}).`);
-            }
-
-            const outputFile = process.env.GITHUB_OUTPUT;
-            if (outputFile) {
-              fs.appendFileSync(outputFile, `badge_verified=${source ? "true" : "false"}\n`);
-              fs.appendFileSync(outputFile, `badge_source=${source}\n`);
-            }
-          }
-
-          run().catch((err) => {
-            console.warn(err);
-            const outputFile = process.env.GITHUB_OUTPUT;
-            if (outputFile) {
-              fs.appendFileSync(outputFile, "badge_verified=false\n");
-              fs.appendFileSync(outputFile, "badge_source=\n");
-            }
-          });
-          EOF
-
-      - name: Create Pull Request
-        id: create_pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
-          ISSUE_AUTHOR: ${{ steps.issue.outputs.author }}
-          TOOL_SLUG: ${{ steps.parse.outputs.slug }}
-          TOOL_NAME: ${{ steps.parse.outputs.tool_name }}
-          FILE_PATH: ${{ steps.parse.outputs.file_path }}
-          BADGE_VERIFIED: ${{ steps.verify_badge.outputs.badge_verified }}
-          BADGE_SOURCE: ${{ steps.verify_badge.outputs.badge_source }}
-          VERIFY_REQUESTED: ${{ steps.parse.outputs.verify_requested }}
-        run: |
-          BRANCH="tool/${TOOL_SLUG}-issue-${ISSUE_NUMBER}"
-          EXISTING_PR=$(gh pr list --head "$BRANCH" --state all --json url --jq '.[0].url')
-          if [ -n "$EXISTING_PR" ]; then
-            echo "PR already exists for branch ${BRANCH}: ${EXISTING_PR}"
-            echo "pr_url=${EXISTING_PR}" >> "$GITHUB_OUTPUT"
-            echo "already_existed=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git checkout -b "$BRANCH"
-          git add "$FILE_PATH"
-          VERIFY_NOTE="Pending (embed the ToolVane badge anytime to get verified automatically)"
-          if [ "$BADGE_VERIFIED" = "true" ]; then
-            git add data/verified-badges.json
-            VERIFY_NOTE="Verified via ${BADGE_SOURCE} ✓"
-          fi
-          git commit -m "feat(tool): add ${TOOL_SLUG} (from #${ISSUE_NUMBER})"
-          git push origin "$BRANCH"
-
-          PR_URL=$(gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "Add tool: ${TOOL_NAME}" \
-            --body "Automated tool submission generated from #${ISSUE_NUMBER} (submitted by @${ISSUE_AUTHOR}).
-
-          - File: \`${FILE_PATH}\`
-          - Validated with \`go run ./cmd/build --validate-only\`
-          - Instant Verification: ${VERIFY_NOTE}
-
-          Closes #${ISSUE_NUMBER}")
-
-          echo "pr_url=${PR_URL}" >> "$GITHUB_OUTPUT"
-          echo "already_existed=false" >> "$GITHUB_OUTPUT"
-
-      - name: Comment PR link on issue
-        if: success() && steps.create_pr.outputs.already_existed != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue.outputs.number }}
-          TOOL_SLUG: ${{ steps.parse.outputs.slug }}
-          PR_URL: ${{ steps.create_pr.outputs.pr_url }}
-          BADGE_VERIFIED: ${{ steps.verify_badge.outputs.badge_verified }}
-          BADGE_SOURCE: ${{ steps.verify_badge.outputs.badge_source }}
-          VERIFY_REQUESTED: ${{ steps.parse.outputs.verify_requested }}
-        run: |
-          if [ "$BADGE_VERIFIED" = "true" ]; then
-            STATUS_LINE="✅ **Instant Verification:** Detected your ToolVane badge via \`${BADGE_SOURCE}\` and included the green Verified checkmark in this PR!"
-          elif [ "$VERIFY_REQUESTED" = "true" ]; then
-            STATUS_LINE="⏳ **Badge Check:** We didn't detect the badge on your site or README yet. Add this snippet anytime and our verification check will auto-verify your listing:
-
-          \`\`\`markdown
-          [![Featured on ToolVane](https://vane.toolsaid.com/static/badge.svg)](https://vane.toolsaid.com/tool/${TOOL_SLUG}/)
-          \`\`\`"
-          else
-            STATUS_LINE="💡 Want a green Verified badge? Embed our badge anytime from https://vane.toolsaid.com/badges/."
-          fi
-
-          gh issue comment "$ISSUE_NUMBER" --body "Thanks for your submission! A Pull Request has been created and validated automatically: ${PR_URL}
-
-          ${STATUS_LINE}"
+        run: node .github/scripts/issue-to-pr.js
