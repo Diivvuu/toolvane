@@ -40,6 +40,16 @@ jobs:
           async function run() {
             const dir = "data/tools";
             const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+            const statsPath = "data/github-stats.json";
+            let prevStats = {};
+            if (fs.existsSync(statsPath)) {
+              try {
+                prevStats = JSON.parse(fs.readFileSync(statsPath, "utf8")) || {};
+              } catch (err) {
+                console.warn(`Could not parse existing ${statsPath}: ${err.message}`);
+              }
+            }
+
             const stats = {};
             const today = new Date().toISOString().slice(0, 10);
 
@@ -50,37 +60,48 @@ jobs:
               if (!match) continue;
 
               const [, owner, repo] = match;
-              const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-                headers: {
-                  Accept: "application/vnd.github+json",
-                  Authorization: `Bearer ${process.env.GH_TOKEN}`,
-                  "User-Agent": "ToolVane-Sync",
-                },
-              });
-              if (!res.ok) {
-                console.warn(`Skipping ${tool.slug}: HTTP ${res.status}`);
-                continue;
+              try {
+                const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+                  signal: AbortSignal.timeout(12000),
+                  headers: {
+                    Accept: "application/vnd.github+json",
+                    Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                    "User-Agent": "ToolVane-Sync",
+                  },
+                });
+                if (!res.ok) {
+                  console.warn(`Skipping ${tool.slug}: HTTP ${res.status}`);
+                  if (prevStats[tool.slug]) {
+                    stats[tool.slug] = prevStats[tool.slug];
+                  }
+                  continue;
+                }
+                const data = await res.json();
+                const spdx =
+                  data.license && data.license.spdx_id && data.license.spdx_id !== "NOASSERTION"
+                    ? data.license.spdx_id
+                    : "";
+                stats[tool.slug] = {
+                  stars: Number(data.stargazers_count) || 0,
+                  license: spdx,
+                  updated_at: today,
+                  pushed_at: data.pushed_at ? String(data.pushed_at).slice(0, 10) : "",
+                  archived: Boolean(data.archived),
+                };
+                console.log(`${tool.slug}: ${stats[tool.slug].stars} stars (${spdx || "n/a"})`);
+              } catch (err) {
+                console.warn(`Fetch failed for ${tool.slug}: ${err.message}`);
+                if (prevStats[tool.slug]) {
+                  stats[tool.slug] = prevStats[tool.slug];
+                }
               }
-              const data = await res.json();
-              const spdx =
-                data.license && data.license.spdx_id && data.license.spdx_id !== "NOASSERTION"
-                  ? data.license.spdx_id
-                  : "";
-              stats[tool.slug] = {
-                stars: Number(data.stargazers_count) || 0,
-                license: spdx,
-                updated_at: today,
-                pushed_at: data.pushed_at ? String(data.pushed_at).slice(0, 10) : "",
-                archived: Boolean(data.archived),
-              };
-              console.log(`${tool.slug}: ${stats[tool.slug].stars} stars (${spdx || "n/a"})`);
             }
 
             const sorted = {};
             for (const key of Object.keys(stats).sort()) {
               sorted[key] = stats[key];
             }
-            fs.writeFileSync("data/github-stats.json", JSON.stringify(sorted, null, 2) + "\n", "utf8");
+            fs.writeFileSync(statsPath, JSON.stringify(sorted, null, 2) + "\n", "utf8");
           }
 
           run().catch((err) => {

@@ -310,7 +310,7 @@
         escapeHtml(entry.logo) +
         '" alt="' +
         safeName +
-        ' logo" class="h-10 w-10 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1 dark:border-slate-700 dark:bg-slate-800" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.classList.add(\'hidden\');if(this.nextElementSibling)this.nextElementSibling.classList.remove(\'hidden\')">' +
+        ' logo" width="40" height="40" class="h-10 w-10 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-1 dark:border-slate-700 dark:bg-slate-800" loading="lazy" referrerpolicy="no-referrer" decoding="async" onerror="this.classList.add(\'hidden\');if(this.nextElementSibling)this.nextElementSibling.classList.remove(\'hidden\')">' +
         '<div class="hidden flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ' +
         safeGradient +
         ' text-xs font-extrabold text-white shadow-sm">' +
@@ -1961,7 +1961,7 @@
           escapeHtml(entry.logo) +
           '" alt="' +
           escapeHtml(entry.name) +
-          ' logo" class="h-9 w-9 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1 dark:border-slate-700 dark:bg-slate-800" referrerpolicy="no-referrer" decoding="async" onerror="this.classList.add(\'hidden\');if(this.nextElementSibling)this.nextElementSibling.classList.remove(\'hidden\')">' +
+          ' logo" width="36" height="36" class="h-9 w-9 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1 dark:border-slate-700 dark:bg-slate-800" referrerpolicy="no-referrer" decoding="async" onerror="this.classList.add(\'hidden\');if(this.nextElementSibling)this.nextElementSibling.classList.remove(\'hidden\')">' +
           '<div class="hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ' +
           gradient +
           ' text-xs font-extrabold text-white">' +

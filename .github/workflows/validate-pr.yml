@@ -18,6 +18,11 @@ jobs:
         with:
           go-version: "1.22"
 
+      - name: Validate JavaScript syntax
+        run: |
+          node --check static/app.js
+          node --check .github/scripts/issue-to-pr.js
+
       - name: Run go vet
         run: go vet ./...
 
@@ -62,4 +67,10 @@ jobs:
           test -s dist/static/app.js
           test -s dist/static/badge.svg
           test -s dist/static/badge-light.svg
+          test -s dist/favicon.ico
           test -s dist/static/favicon.svg
+          test -s dist/static/favicon-48x48.png
+          test -s dist/static/favicon-96x96.png
+          test -s dist/static/apple-touch-icon.png
+          test -s dist/static/icon-192.png
+          test -s dist/static/icon-512.png

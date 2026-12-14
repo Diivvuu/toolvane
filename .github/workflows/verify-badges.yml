@@ -9,6 +9,10 @@ on:
       - "data/tools/*.json"
   workflow_dispatch:
 
+concurrency:
+  group: verify-badges
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -52,18 +56,18 @@ jobs:
                   Accept: "text/html,application/xhtml+xml,*/*",
                 },
               });
-              if (!res.ok) return false;
+              if (!res.ok) return "error";
               const html = await res.text();
-              return containsToolVaneBacklink(html, slug);
+              return containsToolVaneBacklink(html, slug) ? "found" : "missing";
             } catch (err) {
               console.warn(`Website check failed for ${slug} (${url}): ${err.message}`);
-              return false;
+              return "error";
             }
           }
 
           async function checkGitHubReadme(repoUrl, slug) {
             const match = (repoUrl || "").trim().match(/^https:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git|\/)?$/i);
-            if (!match) return false;
+            if (!match) return "missing";
             const [, owner, repo] = match;
             try {
               const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, {
@@ -74,31 +78,51 @@ jobs:
                   "User-Agent": "ToolVane-BadgeVerifier/1.0",
                 },
               });
-              if (!res.ok) return false;
+              if (!res.ok) return "error";
               const data = await res.json();
-              if (!data.content) return false;
+              if (!data.content) return "missing";
               const decoded = Buffer.from(data.content, "base64").toString("utf8");
-              return containsToolVaneBacklink(decoded, slug);
+              return containsToolVaneBacklink(decoded, slug) ? "found" : "missing";
             } catch (err) {
               console.warn(`README check failed for ${slug}: ${err.message}`);
-              return false;
+              return "error";
             }
           }
 
           async function run() {
             const dir = "data/tools";
             const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+            const badgesPath = "data/verified-badges.json";
+            let prevVerified = {};
+            if (fs.existsSync(badgesPath)) {
+              try {
+                prevVerified = JSON.parse(fs.readFileSync(badgesPath, "utf8")) || {};
+              } catch (err) {
+                console.warn(`Could not parse existing ${badgesPath}: ${err.message}`);
+              }
+            }
+
             const verified = {};
             const today = new Date().toISOString().slice(0, 10);
 
             for (const file of files) {
               const tool = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
               let source = "";
+              let sawError = false;
 
-              if (await checkWebsite(tool.url, tool.slug)) {
+              const webStatus = await checkWebsite(tool.url, tool.slug);
+              if (webStatus === "found") {
                 source = "website";
-              } else if (tool.repo_url && (await checkGitHubReadme(tool.repo_url, tool.slug))) {
-                source = "github-readme";
+              } else {
+                if (webStatus === "error") sawError = true;
+                if (tool.repo_url) {
+                  const readmeStatus = await checkGitHubReadme(tool.repo_url, tool.slug);
+                  if (readmeStatus === "found") {
+                    source = "github-readme";
+                  } else if (readmeStatus === "error") {
+                    sawError = true;
+                  }
+                }
               }
 
               if (source) {
@@ -108,6 +132,9 @@ jobs:
                   checked_at: today,
                 };
                 console.log(`VERIFIED ${tool.slug} via ${source}`);
+              } else if (sawError && prevVerified[tool.slug] && prevVerified[tool.slug].verified) {
+                verified[tool.slug] = prevVerified[tool.slug];
+                console.warn(`Preserved prior verified badge for ${tool.slug} due to transient fetch error.`);
               }
             }
 
@@ -115,7 +142,7 @@ jobs:
             for (const key of Object.keys(verified).sort()) {
               sorted[key] = verified[key];
             }
-            fs.writeFileSync("data/verified-badges.json", JSON.stringify(sorted, null, 2) + "\n", "utf8");
+            fs.writeFileSync(badgesPath, JSON.stringify(sorted, null, 2) + "\n", "utf8");
             console.log(`Total verified tools: ${Object.keys(sorted).length}`);
           }
 

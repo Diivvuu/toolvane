@@ -3914,13 +3914,6 @@ const (
 	readmeCatalogEnd   = "<!-- TOOLVANE:CATALOG:END -->"
 )
 
-func escapeMDCell(s string) string {
-	s = strings.ReplaceAll(s, "|", `\|`)
-	s = strings.ReplaceAll(s, "\r", " ")
-	s = strings.ReplaceAll(s, "\n", " ")
-	return strings.TrimSpace(s)
-}
-
 func updateReadmeCatalog(readmePath string, site SiteConfig, tools []Tool, categories []Category, stacks []Stack) error {
 	raw, err := os.ReadFile(readmePath)
 	if err != nil {
