@@ -811,7 +811,8 @@ func TestUpdateReadmeCatalog(t *testing.T) {
 		"Intro paragraph.",
 		"Footer notes.",
 		"curated tools** across",
-		"| Tool | Pricing | Highlights | Summary |",
+		"<details>",
+		"<summary>",
 		"[Bruno](https://www.usebruno.com)",
 	} {
 		if !strings.Contains(updated, want) {

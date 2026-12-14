@@ -3941,15 +3941,11 @@ func updateReadmeCatalog(readmePath string, site SiteConfig, tools []Tool, categ
 	fmt.Fprintf(&b, "Quick links: [Open Source](%s/open-source/) · [Free Tools](%s/free/) · [Stacks](%s/stacks/) · [Alternatives](%s/alternatives/) · [Compare](%s/compare/) · [Tags](%s/tags/) · [Changelog](%s/changelog/) · [Submit a Tool](%s/submit/)\n\n",
 		site.BaseURL, site.BaseURL, site.BaseURL, site.BaseURL, site.BaseURL, site.BaseURL, site.BaseURL, site.BaseURL)
 
-	b.WriteString("### Contents\n\n")
-	for _, c := range categories {
-		fmt.Fprintf(&b, "- [%s (%d)](#%s)\n", c.Name, c.Count, c.Slug)
-	}
+	b.WriteString("_Click any category below to expand its tools._\n")
 
 	for _, c := range categories {
-		fmt.Fprintf(&b, "\n### %s\n\n", c.Name)
-		b.WriteString("| Tool | Pricing | Highlights | Summary |\n")
-		b.WriteString("| --- | --- | --- | --- |\n")
+		fmt.Fprintf(&b, "\n<details>\n<summary><strong>%s</strong> (%d %s) &middot; <a href=\"%s\">Browse on ToolVane</a></summary>\n\n",
+			template.HTMLEscapeString(c.Name), c.Count, pluralize(c.Count, "tool", "tools"), template.HTMLEscapeString(c.CanonicalURL))
 
 		sortedTools := make([]Tool, len(c.Tools))
 		copy(sortedTools, c.Tools)
@@ -3958,31 +3954,31 @@ func updateReadmeCatalog(readmePath string, site SiteConfig, tools []Tool, categ
 		})
 
 		for _, t := range sortedTools {
-			highlights := make([]string, 0, 3)
+			meta := make([]string, 0, 4)
+			if t.Pricing != "" {
+				meta = append(meta, t.Pricing)
+			}
 			if t.StarsFormatted != "" {
-				highlights = append(highlights, "★ "+t.StarsFormatted)
+				meta = append(meta, "★ "+t.StarsFormatted)
 			}
 			if t.License != "" {
-				highlights = append(highlights, t.License)
-			} else if t.OpenSource {
-				highlights = append(highlights, "OSS")
+				meta = append(meta, t.License)
+			} else if t.OpenSource && t.Pricing != "Open Source" {
+				meta = append(meta, "OSS")
 			}
 			if t.Verified {
-				highlights = append(highlights, "Verified")
+				meta = append(meta, "Verified")
 			}
-			hlText := strings.Join(highlights, " · ")
-			if hlText == "" {
-				hlText = "—"
-			}
-			fmt.Fprintf(&b, "| [%s](%s) ([details](%s)) | %s | %s | %s |\n",
-				escapeMDCell(t.Name),
+			metaText := strings.Join(meta, " · ")
+			fmt.Fprintf(&b, "- **[%s](%s)** — %s (%s) · [details](%s)\n",
+				strings.Join(strings.Fields(t.Name), " "),
 				t.URL,
+				strings.Join(strings.Fields(t.Tagline), " "),
+				metaText,
 				t.CanonicalURL,
-				escapeMDCell(t.Pricing),
-				escapeMDCell(hlText),
-				escapeMDCell(t.Tagline),
 			)
 		}
+		b.WriteString("\n</details>\n")
 	}
 
 	b.WriteString("\n")
