@@ -8,8 +8,17 @@
   "pricing": "Free",
   "open_source": false,
   "repo_url": "",
-  "tags": ["typing", "education", "bangla", "utility"],
-  "alternatives_to": ["Monkeytype", "TypingClub"],
+  "logo": "https://typing.toolsaid.com/apple-touch-icon.png",
+  "tags": [
+    "typing",
+    "education",
+    "bangla",
+    "utility"
+  ],
+  "alternatives_to": [
+    "Monkeytype",
+    "TypingClub"
+  ],
   "featured": true,
   "submitted_at": "2026-11-29"
 }
