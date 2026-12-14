@@ -1,0 +1,19 @@
+{
+  "name": "ArtiGram",
+  "slug": "artigram",
+  "url": "https://artigram.cafeboon.com",
+  "tagline": "A place to share the small apps, games and tools you made with AI, try what others made and remix it.",
+  "description": "I built ArtiGram because the small things AI assistants make, like a calculator, a chart or a tiny game, usually disappear in a chat history. You can paste HTML, React, SVG, Markdown or Mermaid, drop a file, or post straight from Claude or ChatGPT with the connector. Every post runs in the browser in an isolated sandbox. No account is needed to try things, posting needs one. New versions keep the same link, and others can remix a post.",
+  "category": "AI & ML",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "ai",
+    "artifacts",
+    "sharing",
+    "mcp"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-14"
+}
