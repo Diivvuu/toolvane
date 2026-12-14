@@ -1,29 +1,39 @@
 name: PR Merged Welcome Bot
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [main]
+    paths:
+      - "data/tools/*.json"
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Optional merged PR number to post the welcome comment on (e.g. 45)"
+        required: false
+        type: string
 
 permissions:
   pull-requests: write
+  issues: write
   contents: read
 
 jobs:
   welcome:
-    if: github.event.pull_request.merged == true && github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     steps:
-      - name: Post live listing & badge instructions for new tool PRs
+      - name: Post live listing & badge instructions for merged tool PRs
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          COMMIT_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PR_NUMBER: ${{ github.event.inputs.pr_number }}
         run: |
           node << 'EOF'
           const repo = process.env.REPO;
-          const prNumber = process.env.PR_NUMBER;
-          const author = process.env.PR_AUTHOR;
+          const commitSha = process.env.COMMIT_SHA;
+          const eventName = process.env.EVENT_NAME;
+          const inputPr = (process.env.INPUT_PR_NUMBER || "").trim();
           const token = process.env.GH_TOKEN;
 
           const headers = {
@@ -32,14 +42,46 @@ jobs:
             "User-Agent": "ToolVane-WelcomeBot/1.0",
           };
 
-          async function run() {
-            const filesRes = await fetch(`https://api.github.com/repos/${repo}/pulls/${prNumber}/files?per_page=100`, {
-              headers,
-            });
-            if (!filesRes.ok) {
-              throw new Error(`Failed to fetch PR files: HTTP ${filesRes.status}`);
+          async function resolveTargetPRs() {
+            if (eventName === "workflow_dispatch" && inputPr) {
+              if (!/^\d+$/.test(inputPr)) {
+                throw new Error(`Invalid pr_number input: ${inputPr}`);
+              }
+              const res = await fetch(`https://api.github.com/repos/${repo}/pulls/${inputPr}`, { headers });
+              if (!res.ok) {
+                throw new Error(`Failed to fetch PR #${inputPr}: HTTP ${res.status}`);
+              }
+              const pr = await res.json();
+              return pr && pr.merged_at ? [pr] : [];
             }
 
+            const res = await fetch(`https://api.github.com/repos/${repo}/commits/${commitSha}/pulls`, {
+              headers,
+            });
+            if (!res.ok) {
+              throw new Error(`Failed to fetch PRs for commit ${commitSha}: HTTP ${res.status}`);
+            }
+            const prs = await res.json();
+            return (Array.isArray(prs) ? prs : []).filter(
+              (pr) =>
+                Boolean(pr && pr.merged_at) &&
+                pr.base &&
+                pr.base.ref === "main" &&
+                !(pr.user && pr.user.type === "Bot")
+            );
+          }
+
+          async function processPR(pr) {
+            const prNumber = pr.number;
+            const author = (pr.user && pr.user.login) || "contributor";
+
+            const filesRes = await fetch(
+              `https://api.github.com/repos/${repo}/pulls/${prNumber}/files?per_page=100`,
+              { headers }
+            );
+            if (!filesRes.ok) {
+              throw new Error(`Failed to fetch PR #${prNumber} files: HTTP ${filesRes.status}`);
+            }
             const files = await filesRes.json();
             const addedSlugs = [];
             for (const f of files) {
@@ -49,8 +91,23 @@ jobs:
             }
 
             if (addedSlugs.length === 0) {
-              console.log("No newly added tool JSON files in this PR. Skipping comment.");
+              console.log(`PR #${prNumber}: no newly added tool JSON files. Skipping.`);
               return;
+            }
+
+            const commentsRes = await fetch(
+              `https://api.github.com/repos/${repo}/issues/${prNumber}/comments?per_page=100`,
+              { headers }
+            );
+            if (commentsRes.ok) {
+              const existingComments = await commentsRes.json();
+              if (
+                Array.isArray(existingComments) &&
+                existingComments.some((c) => String(c.body || "").includes("### Get a Verified Checkmark"))
+              ) {
+                console.log(`PR #${prNumber}: welcome comment already exists. Skipping.`);
+                return;
+              }
             }
 
             const liveLines = addedSlugs
@@ -69,16 +126,30 @@ jobs:
               "Want the green **Verified** badge on your ToolVane listing? Copy the **Dark**, **Light**, or **Auto** SVG badge code directly from your listing page above and embed it on your website or GitHub README — our daily check detects your backlink automatically!",
             ].join("\n");
 
-            const commentRes = await fetch(`https://api.github.com/repos/${repo}/issues/${prNumber}/comments`, {
-              method: "POST",
-              headers: { ...headers, "Content-Type": "application/json" },
-              body: JSON.stringify({ body }),
-            });
+            const commentRes = await fetch(
+              `https://api.github.com/repos/${repo}/issues/${prNumber}/comments`,
+              {
+                method: "POST",
+                headers: { ...headers, "Content-Type": "application/json" },
+                body: JSON.stringify({ body }),
+              }
+            );
             if (!commentRes.ok) {
               const errText = await commentRes.text();
-              throw new Error(`Failed to post welcome comment: HTTP ${commentRes.status} ${errText}`);
+              throw new Error(`Failed to post welcome comment on PR #${prNumber}: HTTP ${commentRes.status} ${errText}`);
             }
             console.log(`Posted welcome comment on PR #${prNumber} for ${addedSlugs.join(", ")}`);
+          }
+
+          async function run() {
+            const prs = await resolveTargetPRs();
+            if (prs.length === 0) {
+              console.log("No matching merged non-bot PR found for this commit.");
+              return;
+            }
+            for (const pr of prs) {
+              await processPR(pr);
+            }
           }
 
           run().catch((err) => {
