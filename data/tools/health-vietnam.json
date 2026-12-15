@@ -1,0 +1,20 @@
+{
+  "name": "Health Vietnam",
+  "slug": "health-vietnam",
+  "url": "https://healthvietnam.com/en/tools",
+  "tagline": "41 free browser-private clinical calculators, 15-language medical reference directory, 5 Agent Skills, and zero-auth Remote MCP server.",
+  "description": "Health Vietnam combines an open, evidence-based health reference directory across 15 languages (8 live web editions and 7 gateway locales, CC BY 4.0) with 41 free browser-private clinical and nutrition calculators, 5 installable SKILL.md agent skills, OpenAPI 3.1 REST endpoints, and a zero-auth Streamable HTTP Remote MCP server exposing 5 read-only clinical tools across 37 calculators. Educational and informational reference only.",
+  "category": "Education",
+  "pricing": "Free",
+  "open_source": true,
+  "repo_url": "https://github.com/healthvietnam/healthvietnam.com",
+  "tags": [
+    "health",
+    "medical",
+    "mcp",
+    "agent-skills",
+    "calculators"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-15"
+}
