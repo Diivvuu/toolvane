@@ -6,7 +6,66 @@ const fs = require("fs");
 const path = require("path");
 
 const LABEL_NAME = "tool-submission";
+const OUT_OF_SCOPE_LABEL = "out-of-scope";
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const POLICY_RULES = [
+  {
+    name: "Consumer crypto wallet, exchange, token, or staking/energy app",
+    re: /\b(crypto\s*wallet|bitcoin\s*wallet|tron\s*wallet|solana\s*wallet|eth(?:ereum)?\s*wallet|web3\s*wallet|self[- ]custody\s+(?:wallet|tron|crypto)|trc-?20|erc-?20\s+wallet|usdt|trx\s+burn|crypto\s*exchange|token\s*swap|defi\s+yield|staking\s+pool|energy\s+rental|nft\s+marketplace|memecoin|airdrop\s+farm)\b/i,
+  },
+  {
+    name: "Gambling, casino, or sports betting service",
+    re: /\b(online\s*casino|sports\s*betting|gambling|slot\s*machine|poker\s*site|lottery\s*picks)\b/i,
+  },
+  {
+    name: "YMYL loan, bridging finance, mortgage, or forex trading signal service",
+    re: /\b(bridging\s+finance|payday\s+loan|mortgage\s+broker|property\s+finance|forex\s+signals?|binary\s+options?|credit\s+repair|debt\s+consolidation)\b/i,
+  },
+  {
+    name: "NSFW/adult, software piracy/crack, or engagement/sponsored-post marketplace",
+    re: /\b(nsfw|porn(?:ography)?|adult\s+content|cracked\s+software|software\s+crack|keygen|pirated\s+software|buy\s+(?:followers|likes|views|sponsored\s+posts)|buying\s+sponsored\s+posts)\b/i,
+  },
+];
+
+function checkPolicyCompliance(parsed) {
+  const sections = (parsed && parsed.sections) || {};
+  const policySection = sections["Submission Policy Confirmation"];
+  if (typeof policySection === "string" && !/\[x\]/i.test(policySection)) {
+    return {
+      allowed: false,
+      reason: "The Submission Policy Confirmation checkbox must be checked.",
+    };
+  }
+
+  const url = String((parsed && parsed.url) || "").trim();
+  if (/\/blog\/.*#/i.test(url)) {
+    return {
+      allowed: false,
+      reason: "Website URL points to a blog-post anchor rather than a standalone tool product page.",
+    };
+  }
+
+  const haystack = [
+    parsed && parsed.name,
+    parsed && parsed.payload && parsed.payload.tagline,
+    parsed && parsed.payload && parsed.payload.description,
+    parsed && parsed.payload && Array.isArray(parsed.payload.tags) ? parsed.payload.tags.join(" ") : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  for (const rule of POLICY_RULES) {
+    const match = haystack.match(rule.re);
+    if (match) {
+      return {
+        allowed: false,
+        reason: `Out of editorial scope (${rule.name}; matched "${match[0]}").`,
+      };
+    }
+  }
+
+  return { allowed: true, reason: "" };
+}
 
 function run(cmd, args, opts = {}) {
   const res = spawnSync(cmd, args, {
@@ -303,6 +362,28 @@ async function processIssue(issue) {
   const parsed = parseIssueBody(issue.body);
   const { name, slug, url, repoUrl, verifyRequested, payload } = parsed;
 
+  const policyCheck = checkPolicyCompliance(parsed);
+  if (!policyCheck.allowed) {
+    console.warn(`Policy rejected issue #${issueNum}: ${policyCheck.reason}`);
+    run("gh", [
+      "label",
+      "create",
+      OUT_OF_SCOPE_LABEL,
+      "--color",
+      "B60205",
+      "--description",
+      "Outside ToolVane editorial policy scope",
+      "--force",
+    ]);
+    run("gh", ["issue", "edit", String(issueNum), "--add-label", OUT_OF_SCOPE_LABEL]);
+    postComment(
+      issueNum,
+      `Thanks for your submission! However, we could not accept this listing under ToolVane's editorial guidelines (https://vane.toolsaid.com/terms/):\n\n> ${policyCheck.reason}\n\nToolVane focuses on developer tools, AI, DevOps, design, productivity, analytics/SEO, education, and local privacy utilities.`,
+      policyCheck.reason
+    );
+    return { status: "failed", issueNum, error: policyCheck.reason };
+  }
+
   if (!SLUG_RE.test(slug)) {
     const errMsg = `Invalid slug "${slug}". Slug must match ^[a-z0-9]+(?:-[a-z0-9]+)*$ (lowercase letters, numbers, and hyphens only).`;
     postComment(
@@ -456,7 +537,7 @@ async function main() {
   }
 }
 
-module.exports = { parseIssueBody, containsToolVaneBacklink };
+module.exports = { parseIssueBody, checkPolicyCompliance, containsToolVaneBacklink };
 
 if (require.main === module) {
   main().catch((err) => {

@@ -2,6 +2,20 @@
 
 ToolVane is a Git-based, zero-database tool directory. Every tool lives as its own JSON file inside `data/tools/` so Pull Requests never conflict.
 
+## Editorial Policy & Eligibility
+
+All submissions are screened automatically and reviewed by maintainers against our editorial scope:
+
+### Accepted
+- **Directory Categories:** Developer Tools, AI & ML, DevOps, Design, Productivity, Analytics & SEO, Security & Privacy utilities (password managers, local encryption, browser privacy tools), Education, and general Web Utilities.
+- **Live Product:** Must have an accessible, working `https://` website or open-source repository (not a waitlist, placeholder, or blog-post anchor).
+- **Accurate Metadata:** Honest `pricing` (`Free`, `Freemium`, `Open Source`, `Paid`) and a public `repo_url` whenever `open_source: true`.
+
+### Not Accepted
+- **Consumer Crypto & Web3 Apps:** Cryptocurrency wallets, exchanges, token swap/staking/energy rental platforms, or NFT marketplaces *(exceptions only for open-source developer SDKs/CLIs)*.
+- **YMYL Finance & Gambling:** Loans, mortgages, bridging finance calculators, forex/binary signals, casinos, sports betting, or medical diagnosis apps.
+- **Abuse, Adult & Spam:** NSFW/adult sites, piracy/cracks, engagement-buying or sponsored-post marketplaces, affiliate wrappers, or blog-post anchor links (`/blog/...#...`).
+
 ## Option A: No-Code Submission (GitHub Issue Form)
 
 Don't want to edit JSON manually? Open the [Submit a Tool Issue Form](https://github.com/raihaninfo/toolvane/issues/new?template=submit-tool.yml), fill in the fields, and submit. GitHub Actions will automatically validate your submission and open a Pull Request for you.

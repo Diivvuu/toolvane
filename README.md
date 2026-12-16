@@ -81,14 +81,14 @@ Want to list your tool? Use the interactive generator at [vane.toolsaid.com/subm
 
 <!-- TOOLVANE:CATALOG:START -->
 
-**120 curated tools** across **9 categories** and **7 curated stacks** — explore interactively at [vane.toolsaid.com](https://vane.toolsaid.com).
+**118 curated tools** across **9 categories** and **7 curated stacks** — explore interactively at [vane.toolsaid.com](https://vane.toolsaid.com).
 
 Quick links: [Open Source](https://vane.toolsaid.com/open-source/) · [Free Tools](https://vane.toolsaid.com/free/) · [Stacks](https://vane.toolsaid.com/stacks/) · [Alternatives](https://vane.toolsaid.com/alternatives/) · [Compare](https://vane.toolsaid.com/compare/) · [Tags](https://vane.toolsaid.com/tags/) · [Changelog](https://vane.toolsaid.com/changelog/) · [Submit a Tool](https://vane.toolsaid.com/submit/)
 
 _Click any category below to expand its tools._
 
 <details>
-<summary><strong>AI &amp; ML</strong> (14 tools) &middot; <a href="https://vane.toolsaid.com/category/ai-ml/">Browse on ToolVane</a></summary>
+<summary><strong>AI &amp; ML</strong> (13 tools) &middot; <a href="https://vane.toolsaid.com/category/ai-ml/">Browse on ToolVane</a></summary>
 
 - **[Aider](https://aider.chat)** — Terminal AI pair programmer that edits local Git repositories and commits clean diffs. (Open Source · ★ 50.5k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/aider/)
 - **[AnythingLLM](https://anythingllm.com)** — All-in-one desktop and self-hosted AI workspace for private RAG document chat and agents. (Open Source · ★ 69.3k · MIT) · [details](https://vane.toolsaid.com/tool/anythingllm/)
@@ -102,7 +102,6 @@ _Click any category below to expand its tools._
 - **[LM Studio](https://lmstudio.ai)** — Discover, download, and run local LLMs on your desktop with a clean offline GUI. (Free) · [details](https://vane.toolsaid.com/tool/lm-studio/)
 - **[Ollama](https://ollama.com)** — Run open-weight large language models locally on macOS, Linux, and Windows via CLI. (Open Source · ★ 190k · MIT) · [details](https://vane.toolsaid.com/tool/ollama/)
 - **[Open WebUI](https://openwebui.com)** — Extensible, self-hosted AI chat interface supporting Ollama and OpenAI-compatible APIs. (Open Source · ★ 161k) · [details](https://vane.toolsaid.com/tool/open-webui/)
-- **[Transformer.gg](https://transformer.gg)** — AI-powered creator marketplace and MCP server for buying sponsored posts on X, YouTube, TikTok, Instagram, and LinkedIn. (Freemium · MIT) · [details](https://vane.toolsaid.com/tool/transformer-gg/)
 - **[vLLM](https://docs.vllm.ai)** — High-throughput, memory-efficient inference engine for serving open-weight LLMs. (Open Source · ★ 98.9k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/vllm/)
 
 </details>
@@ -166,6 +165,7 @@ _Click any category below to expand its tools._
 - **[JSON Formatter](https://toolsaid.com/json-formatter)** — Beautify, validate, and minify JSON instantly in your browser with 100% client-side privacy. (Free) · [details](https://vane.toolsaid.com/tool/toolsaid-json-formatter/)
 - **[JWT Decoder](https://toolsaid.com/jwt-decoder)** — Free JWT decoder and debugger to securely inspect token headers and payload claims locally. (Free) · [details](https://vane.toolsaid.com/tool/toolsaid-jwt-decoder/)
 - **[Laravel Go](https://laravel.com/go/)** — Laravel's developer experience meets the speed and concurrency of Go. (Open Source · ★ 2.2k · MIT) · [details](https://vane.toolsaid.com/tool/laravel-go/)
+- **[MaxGrowth AI Crawler Checker](https://maxgrowth.ai/en/research/ai-crawler-checker.html)** — Free, no-signup robots.txt and llms.txt checker for 10+ AI search crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot) with MIT CLI. (Free · OSS) · [details](https://vane.toolsaid.com/tool/maxgrowth-ai-crawler-checker/)
 - **[MD Convert – Paste to Markdown](https://mdconvert.net/paste-to-markdown)** — Turn copied web headings, lists, links, and simple tables into Markdown in your browser. (Free) · [details](https://vane.toolsaid.com/tool/mdconvert-paste-to-markdown/)
 - **[Meilisearch](https://www.meilisearch.com)** — Lightning-fast, typo-tolerant open-source search engine written in Rust. (Open Source · ★ 60.2k) · [details](https://vane.toolsaid.com/tool/meilisearch/)
 - **[Neovim](https://neovim.io)** — Hyperextensible Vim-based modal text editor built for speed, LSP, and Lua plugins. (Open Source · ★ 104k) · [details](https://vane.toolsaid.com/tool/neovim/)
@@ -176,7 +176,6 @@ _Click any category below to expand its tools._
 - **[Supabase](https://supabase.com)** — Open-source Postgres development platform with auth, instant APIs, storage, and edge functions. (Freemium · ★ 116k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/supabase/)
 - **[Tauri](https://v2.tauri.app)** — Build lightweight, secure cross-platform desktop and mobile apps with Rust and web UIs. (Open Source · ★ 114k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/tauri/)
 - **[ToolsAid](https://toolsaid.com)** — 85+ free, privacy-focused developer, PDF, image, and SEO tools running locally in your browser. (Free) · [details](https://vane.toolsaid.com/tool/toolsaid-core/)
-- **[TronixRent](https://tronix.rent/)** — Preview TRON resource costs before sending USDT and compare Energy and Bandwidth rental quotes with estimated TRX burn. (Freemium) · [details](https://vane.toolsaid.com/tool/tronixrent/)
 - **[Vite](https://vite.dev)** — Next-generation frontend build tool with instant ESM dev server and Rollup bundling. (Open Source · ★ 84.5k · MIT) · [details](https://vane.toolsaid.com/tool/vite/)
 - **[VSCodium](https://vscodium.com)** — Community-driven, telemetry-free MIT binary builds of Visual Studio Code. (Open Source · ★ 34.5k · MIT) · [details](https://vane.toolsaid.com/tool/vscodium/)
 - **[Zed](https://zed.dev)** — High-performance, multiplayer open-source code editor written in Rust. (Open Source · ★ 96.9k) · [details](https://vane.toolsaid.com/tool/zed/)
@@ -212,13 +211,14 @@ _Click any category below to expand its tools._
 </details>
 
 <details>
-<summary><strong>Productivity</strong> (17 tools) &middot; <a href="https://vane.toolsaid.com/category/productivity/">Browse on ToolVane</a></summary>
+<summary><strong>Productivity</strong> (18 tools) &middot; <a href="https://vane.toolsaid.com/category/productivity/">Browse on ToolVane</a></summary>
 
 - **[AFFiNE](https://affine.pro)** — Open-source workspace combining docs, whiteboards, and databases in a local-first app. (Freemium · ★ 82.9k · OSS) · [details](https://vane.toolsaid.com/tool/affine/)
 - **[Anytype](https://anytype.io)** — Encrypted, peer-to-peer local-first workspace for notes, objects, and personal wikis. (Free · ★ 9.2k · OSS) · [details](https://vane.toolsaid.com/tool/anytype/)
 - **[AppFlowy](https://appflowy.io)** — Open-source, local-first Notion alternative built with Rust and Flutter. (Open Source · ★ 80.5k · AGPL-3.0) · [details](https://vane.toolsaid.com/tool/appflowy/)
 - **[Baserow](https://baserow.io)** — Open-source no-code database and application builder you can self-host via Docker. (Open Source · ★ 6.6k) · [details](https://vane.toolsaid.com/tool/baserow/)
 - **[Cal.com](https://cal.com)** — Open-source scheduling infrastructure for individuals, teams, and developer platforms. (Freemium · ★ 50.9k · MIT) · [details](https://vane.toolsaid.com/tool/cal-com/)
+- **[Inplain](https://inplain.app)** — Turn AI output into editable decks, reports and dashboards shared as live links (Freemium · OSS) · [details](https://vane.toolsaid.com/tool/inplain/)
 - **[Joplin](https://joplinapp.org)** — Privacy-first open-source Markdown note-taking and to-do app with E2EE sync. (Open Source · ★ 57.6k) · [details](https://vane.toolsaid.com/tool/joplin/)
 - **[Logseq](https://logseq.com)** — Privacy-first, open-source outliner and knowledge graph stored in plain-text files. (Open Source · ★ 45.9k · AGPL-3.0) · [details](https://vane.toolsaid.com/tool/logseq/)
 - **[Mattermost](https://mattermost.com)** — Self-hosted, extensible team messaging and incident collaboration hub for engineers. (Open Source · ★ 39.9k) · [details](https://vane.toolsaid.com/tool/mattermost/)
@@ -247,11 +247,9 @@ _Click any category below to expand its tools._
 </details>
 
 <details>
-<summary><strong>Utilities</strong> (9 tools) &middot; <a href="https://vane.toolsaid.com/category/utilities/">Browse on ToolVane</a></summary>
+<summary><strong>Utilities</strong> (7 tools) &middot; <a href="https://vane.toolsaid.com/category/utilities/">Browse on ToolVane</a></summary>
 
 - **[CyberChef](https://gchq.github.io/CyberChef)** — Browser-based cyber Swiss Army knife for encryption, encoding, compression, and data analysis. (Open Source · ★ 36.8k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/cyberchef/)
-- **[DeedArc Bridging Finance Calculator](https://deedarc.com/quote/)** — Estimate net proceeds, borrowing costs and repayment gaps for UK companies considering short-term property finance. (Free) · [details](https://vane.toolsaid.com/tool/deedarc-bridging-finance-calculator/)
-- **[Digital Scholar Freelance Pricing Calculator](https://digitalscholar.in/blog/freelance-digital-marketing-rates-in-india/#freelance-price-calculator-and-pricing-templates)** — Calculate an INR hourly floor, a project quote with a revision buffer, and an ad management fee. (Free) · [details](https://vane.toolsaid.com/tool/digital-scholar-freelance-pricing-calculator/)
 - **[IT-Tools](https://it-tools.tech)** — Collection of 70+ handy browser-based utilities for developers and IT professionals. (Open Source · ★ 41.5k · GPL-3.0) · [details](https://vane.toolsaid.com/tool/it-tools/)
 - **[Klakk](https://tryklakk.com/en/download/)** — Hear mechanical keyboard sounds as you type on a Mac or Windows PC. (Paid) · [details](https://vane.toolsaid.com/tool/klakk/)
 - **[LocalSend](https://localsend.org)** — Free, open-source cross-platform file sharing over local Wi-Fi—no internet required. (Open Source · ★ 104k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/localsend/)

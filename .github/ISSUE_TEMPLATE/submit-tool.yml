@@ -131,3 +131,12 @@ body:
         - "Yes — I added the ToolVane badge on my website or GitHub README"
     validations:
       required: false
+
+  - type: checkboxes
+    id: policy_agreement
+    attributes:
+      label: Submission Policy Confirmation
+      description: Please confirm your submission follows ToolVane's Editorial Guidelines (https://vane.toolsaid.com/terms/).
+      options:
+        - label: I confirm this tool is a live product (not a blog post or waitlist), is NOT a consumer crypto wallet/exchange/token app, loan/finance/gambling/NSFW service, or spam/sponsored-post marketplace, and complies with ToolVane's Editorial Guidelines.
+          required: true
