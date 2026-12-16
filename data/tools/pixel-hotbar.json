@@ -1,0 +1,20 @@
+{
+  "name": "Pixel Hotbar",
+  "slug": "pixel-hotbar",
+  "url": "https://agents.reseorch-ai.com/pixel-hotbar",
+  "tagline": "Arrange pixel icons in your browser and export a ready-to-use hotbar scene for Godot 4.3+.",
+  "description": "Pick a compass, a map and a ship from 100 free icons across eight themes. Rearrange the slots, then download a ZIP with the Godot scene, selected PNGs and license files. Connect each button to your own game logic. No account or upload is needed. We built Pixel Hotbar at ReSeorch.AI with AI assistance. The editor and exports are free. We sell optional full art packs separately.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "godot",
+    "pixel art",
+    "game development",
+    "icons",
+    "inventory"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-16"
+}
