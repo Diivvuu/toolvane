@@ -26,6 +26,7 @@ import (
 const (
 	toolsPerPage                 = 18
 	defaultIndexNowKey           = "d14b7ea84424455a8f006e42eb6e6dec"
+	ahrefsIndexNowKey            = "r854tqda5dn4z6x4c4pbckchmw7eqs1y"
 	minIndexableAlternativeTools = 2
 )
 
@@ -1443,6 +1444,11 @@ func runBuild(cfg buildConfig) (buildStats, error) {
 		}
 		if err := os.WriteFile(filepath.Join(cfg.OutDir, key+".txt"), []byte(key), 0644); err != nil {
 			return stats, fmt.Errorf("write indexnow key file: %w", err)
+		}
+		if key != ahrefsIndexNowKey {
+			if err := os.WriteFile(filepath.Join(cfg.OutDir, ahrefsIndexNowKey+".txt"), []byte(ahrefsIndexNowKey), 0644); err != nil {
+				return stats, fmt.Errorf("write ahrefs indexnow key file: %w", err)
+			}
 		}
 	}
 
