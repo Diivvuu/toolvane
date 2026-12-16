@@ -1,0 +1,21 @@
+{
+  "name": "MaxGrowth AI Crawler Checker",
+  "slug": "maxgrowth-ai-crawler-checker",
+  "url": "https://maxgrowth.ai/en/research/ai-crawler-checker.html",
+  "tagline": "Free, no-signup robots.txt and llms.txt checker for 10+ AI search crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot) with MIT CLI.",
+  "description": "MaxGrowth AI Crawler Checker is a permanent free, no-signup browser utility paired with a zero-dependency MIT Python 3 CLI (ai-crawler-robots-audit) that audits any domain's robots.txt directives across major AI search and training crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, Applebot-Extended, CCBot) and verifies /llms.txt and /sitemap.xml readiness for Generative Engine Optimization (GEO) and technical SEO.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": true,
+  "repo_url": "https://github.com/Pocketaigc/ai-crawler-robots-audit",
+  "tags": [
+    "seo",
+    "geo",
+    "robots-txt",
+    "llms-txt",
+    "cli",
+    "ai-crawlers"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-16"
+}
