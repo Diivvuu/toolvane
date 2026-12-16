@@ -1,0 +1,21 @@
+{
+  "name": "Inplain",
+  "slug": "inplain",
+  "url": "https://inplain.app",
+  "tagline": "Turn AI output into editable decks, reports and dashboards shared as live links",
+  "description": "I am the maintainer of Inplain (io-oi-ai). Inplain turns ChatGPT, Claude, Codex or Cursor output, or a one-sentence request, into an editable deck, report or dashboard that you share as a live link, with export to PPTX, DOCX, XLSX or PDF. The open-source (MIT) CLI and MCP server let Claude Code, Cursor and Codex create artifacts from the terminal. Free plan: 50 credits a month, no card.",
+  "category": "Productivity",
+  "pricing": "Freemium",
+  "open_source": true,
+  "repo_url": "https://github.com/io-oi-ai/inplain",
+  "tags": [
+    "ai presentations",
+    "dashboards",
+    "mcp",
+    "cli",
+    "live link",
+    "agents"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-16"
+}
