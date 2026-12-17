@@ -1,0 +1,20 @@
+{
+  "name": "Mondkalender",
+  "slug": "mondkalender",
+  "url": "https://sternzeichenrechner.de/mondkalender",
+  "tagline": "German moon calendar: phase and zodiac sign for today, all dates of the next six weeks, no account.",
+  "description": "Shows the Moon for today (phase, share lit, zodiac sign) and lists every phase and sign change of the next six weeks with the time in Central European Time. Linked from there: a printable calendar for 2027 and a page with the old gardening rules by the Moon. Useful for people who want to plan by the Moon or just want to know when the next full moon is. Free, no account, in German.",
+  "category": "Utilities",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "moon calendar",
+    "moon phases",
+    "full moon",
+    "calendar",
+    "german"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-17"
+}
