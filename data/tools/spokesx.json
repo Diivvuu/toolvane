@@ -1,0 +1,28 @@
+{
+  "name": "SpokesX",
+  "slug": "spokesx",
+  "url": "https://www.spokesx.com",
+  "tagline": "AI video creation and marketing workspace with reusable AIGC spokesperson actors, dual creation modes, upfront credit quotes, and pre-publish review.",
+  "description": "SpokesX is an AI video creation and marketing workspace built for founders, startup operators, and small marketing teams. It combines isolated brand workspaces, reusable AIGC spokesperson actors with saved voice profiles, Spokesperson Video and Prompt Video creation modes powered by Seedance, Veo, and Nano Banana 2 models, exact upfront credit quotes before generation, human pre-publish compliance review, and direct MP4 downloads alongside login-free browser planning calculators at spokesx.com/tools. Paid plans start at $49/month (Starter), $99/month (Pro), and $249-$1,499/month (Scale).",
+  "category": "AI & ML",
+  "pricing": "Paid",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "ai-video",
+    "spokesperson",
+    "video-marketing",
+    "ugc",
+    "content-creation",
+    "social-media"
+  ],
+  "alternatives_to": [
+    "HeyGen",
+    "Synthesia",
+    "Arcads",
+    "Creatify AI"
+  ],
+  "featured": false,
+  "logo": "https://www.spokesx.com/favicon.ico",
+  "submitted_at": "2026-12-17"
+}
