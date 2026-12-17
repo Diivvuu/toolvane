@@ -1,0 +1,13 @@
+{
+  "name": "CutPath",
+  "slug": "cutpath",
+  "url": "https://rel8ble.github.io/cutpath/",
+  "tagline": "Turn a PNG or JPG into layered SVG or DXF cut files for Cricut and Silhouette, in your browser.",
+  "description": "CutPath traces a picture into clean cut lines, with one layer per color, and exports SVG, DXF or PNG at an exact width in inches. A handwriting mode evens out paper shadows and thickens thin pen strokes. A separate free SVG checker flags live text, linked images, pattern fills, clipping paths and missing sizes before you upload a file to a cutting machine. Images stay on your device. The first 3 exports are free, then $9 one time. The SVG checker is free. Not affiliated with Cricut or Silhouette America.",
+  "category": "Design",
+  "pricing": "Freemium",
+  "open_source": false,
+  "tags": ["svg", "dxf", "vector", "cricut", "image-converter"],
+  "featured": false,
+  "submitted_at": "2026-12-17"
+}
