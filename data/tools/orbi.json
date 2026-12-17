@@ -1,0 +1,26 @@
+{
+  "name": "Orbi",
+  "slug": "orbi",
+  "url": "https://orbi.build/?ref=dir-toolvane",
+  "tagline": "File an Issue. Get a release. Open-source AI coding agent that takes GitHub Issues to reviewed, merged code and tagged releases.",
+  "description": "Orbi turns GitHub Issues into reviewed, merged code and tagged releases: an AI agent writes the code, a separate review verifies it, and Orbi ships. Label an Issue ai-ready and Orbi writes the code in an isolated working copy; a second, independent session reviews the pull request against the Issue's acceptance criteria and fixes what fails; the reviewed code merges once CI passes on the latest base, then Orbi tags the GitHub Release. The engine is open source (AGPL-3.0) and self-hosting is free with your own model (any OpenAI-compatible API or a local model). Hosted Orbi Cloud has a 14-day free trial, no credit card needed. Submitted by the maker, Lawrence Liu.",
+  "category": "Developer Tools",
+  "pricing": "Open Source",
+  "open_source": true,
+  "repo_url": "https://github.com/orbi-build/orbi",
+  "tags": [
+    "ai-agents",
+    "coding",
+    "automation",
+    "git",
+    "self-hosted",
+    "open-source"
+  ],
+  "alternatives_to": [
+    "Devin",
+    "GitHub Copilot coding agent",
+    "OpenHands"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-17"
+}
