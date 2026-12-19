@@ -1,0 +1,20 @@
+{
+  "name": "Photo Time Check",
+  "slug": "photo-time-check",
+  "url": "https://photo-time-check.reassuringpineapple64.chatgpt.site/",
+  "tagline": "Check JPEG capture dates against Google Photos Takeout metadata before moving a photo library.",
+  "description": "A camera clock can say April 11 while a Google Photos export shows April 12. Photo Time Check compares JPEG timestamps with JSON sidecars in the browser, flags uncertain file pairs and shows possible UTC offsets to verify. You can download a report without changing or uploading your originals. A separate ZIP check highlights repeated paths before extraction. EFANCY LLC offers the tools for free without a sign-in. An optional migration plan is a separate paid service.",
+  "category": "Utilities",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "photo organization",
+    "metadata",
+    "google takeout",
+    "exif",
+    "migration"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-19"
+}
