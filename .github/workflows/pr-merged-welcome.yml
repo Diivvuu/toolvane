@@ -21,7 +21,7 @@ jobs:
   welcome:
     runs-on: ubuntu-latest
     steps:
-      - name: Post live listing & badge instructions for merged tool PRs
+      - name: Post live listing, badge snippet, star & share links for merged tool PRs
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -36,11 +36,27 @@ jobs:
           const inputPr = (process.env.INPUT_PR_NUMBER || "").trim();
           const token = process.env.GH_TOKEN;
 
+          const ISSUE_TO_PR_RE = /Automated tool submission generated from #(\d+)\s*\(submitted by @([a-zA-Z0-9-]+)\)/;
+
           const headers = {
             Accept: "application/vnd.github+json",
             Authorization: `Bearer ${token}`,
             "User-Agent": "ToolVane-WelcomeBot/1.0",
           };
+
+          function parseIssueSubmission(pr) {
+            const m = String((pr && pr.body) || "").match(ISSUE_TO_PR_RE);
+            if (!m) return null;
+            return { issueNumber: Number(m[1]), author: m[2] };
+          }
+
+          function isEligiblePR(pr) {
+            if (!pr || !pr.merged_at) return false;
+            if (!pr.base || pr.base.ref !== "main") return false;
+            const isBot = Boolean(pr.user && pr.user.type === "Bot");
+            if (!isBot) return true;
+            return Boolean(parseIssueSubmission(pr));
+          }
 
           async function resolveTargetPRs() {
             if (eventName === "workflow_dispatch" && inputPr) {
@@ -52,7 +68,7 @@ jobs:
                 throw new Error(`Failed to fetch PR #${inputPr}: HTTP ${res.status}`);
               }
               const pr = await res.json();
-              return pr && pr.merged_at ? [pr] : [];
+              return isEligiblePR(pr) ? [pr] : [];
             }
 
             const res = await fetch(`https://api.github.com/repos/${repo}/commits/${commitSha}/pulls`, {
@@ -62,18 +78,16 @@ jobs:
               throw new Error(`Failed to fetch PRs for commit ${commitSha}: HTTP ${res.status}`);
             }
             const prs = await res.json();
-            return (Array.isArray(prs) ? prs : []).filter(
-              (pr) =>
-                Boolean(pr && pr.merged_at) &&
-                pr.base &&
-                pr.base.ref === "main" &&
-                !(pr.user && pr.user.type === "Bot")
-            );
+            return (Array.isArray(prs) ? prs : []).filter(isEligiblePR);
           }
 
           async function processPR(pr) {
             const prNumber = pr.number;
-            const author = (pr.user && pr.user.login) || "contributor";
+            const issueSub = parseIssueSubmission(pr);
+            const targetNumber = issueSub ? issueSub.issueNumber : prNumber;
+            const author = issueSub
+              ? issueSub.author
+              : (pr.user && pr.user.login) || "contributor";
 
             const filesRes = await fetch(
               `https://api.github.com/repos/${repo}/pulls/${prNumber}/files?per_page=100`,
@@ -96,7 +110,7 @@ jobs:
             }
 
             const commentsRes = await fetch(
-              `https://api.github.com/repos/${repo}/issues/${prNumber}/comments?per_page=100`,
+              `https://api.github.com/repos/${repo}/issues/${targetNumber}/comments?per_page=100`,
               { headers }
             );
             if (commentsRes.ok) {
@@ -105,14 +119,22 @@ jobs:
                 Array.isArray(existingComments) &&
                 existingComments.some((c) => String(c.body || "").includes("### Get a Verified Checkmark"))
               ) {
-                console.log(`PR #${prNumber}: welcome comment already exists. Skipping.`);
+                console.log(`#${targetNumber}: welcome comment already exists. Skipping.`);
                 return;
               }
             }
 
+            const primaryUrl = `https://vane.toolsaid.com/tool/${addedSlugs[0]}/`;
             const liveLines = addedSlugs
               .map((slug) => `- https://vane.toolsaid.com/tool/${slug}/`)
               .join("\n");
+
+            const tweetText = encodeURIComponent(
+              `Just got listed on ToolVane — a fast, open-source developer tool directory! 🚀 ${primaryUrl}`
+            );
+            const xShareUrl = `https://twitter.com/intent/tweet?text=${tweetText}`;
+            const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(primaryUrl)}`;
+            const badgeSnippet = `[![Featured on ToolVane](https://vane.toolsaid.com/static/badge.svg)](${primaryUrl})`;
 
             const body = [
               `Thanks for contributing @${author}! 🎉`,
@@ -123,11 +145,19 @@ jobs:
               liveLines,
               "",
               "### Get a Verified Checkmark ✓",
-              "Want the green **Verified** badge on your ToolVane listing? Copy the **Dark**, **Light**, or **Auto** SVG badge code directly from your listing page above and embed it on your website or GitHub README — our daily check detects your backlink automatically!",
+              "Embed this SVG badge on your website or GitHub README to unlock the green **Verified** checkmark automatically on our daily scan (Dark, Light & Auto variants available at https://vane.toolsaid.com/badges/):",
+              "```markdown",
+              badgeSnippet,
+              "```",
+              "",
+              "### Help Grow the Community ⭐",
+              `If you found ToolVane helpful, please consider giving the repository a ⭐ [**Star on GitHub**](https://github.com/${repo}) — it helps more developers discover the directory and your listing!`,
+              "",
+              `📣 Spread the word: [Share on X](${xShareUrl}) · [Share on LinkedIn](${linkedInShareUrl})`,
             ].join("\n");
 
             const commentRes = await fetch(
-              `https://api.github.com/repos/${repo}/issues/${prNumber}/comments`,
+              `https://api.github.com/repos/${repo}/issues/${targetNumber}/comments`,
               {
                 method: "POST",
                 headers: { ...headers, "Content-Type": "application/json" },
@@ -136,15 +166,15 @@ jobs:
             );
             if (!commentRes.ok) {
               const errText = await commentRes.text();
-              throw new Error(`Failed to post welcome comment on PR #${prNumber}: HTTP ${commentRes.status} ${errText}`);
+              throw new Error(`Failed to post welcome comment on #${targetNumber}: HTTP ${commentRes.status} ${errText}`);
             }
-            console.log(`Posted welcome comment on PR #${prNumber} for ${addedSlugs.join(", ")}`);
+            console.log(`Posted welcome comment on #${targetNumber} (from PR #${prNumber}) for ${addedSlugs.join(", ")}`);
           }
 
           async function run() {
             const prs = await resolveTargetPRs();
             if (prs.length === 0) {
-              console.log("No matching merged non-bot PR found for this commit.");
+              console.log("No matching merged PR found for this commit.");
               return;
             }
             for (const pr of prs) {
