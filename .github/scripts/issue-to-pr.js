@@ -7,6 +7,17 @@ const path = require("path");
 
 const LABEL_NAME = "tool-submission";
 const OUT_OF_SCOPE_LABEL = "out-of-scope";
+const NEEDS_FORMAT_LABEL = "needs-format";
+const REQUIRED_FORM_HEADINGS = [
+  "Tool Name",
+  "Slug",
+  "Website URL",
+  "Tagline",
+  "Description",
+  "Category",
+  "Pricing",
+  "Tags",
+];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const POLICY_RULES = [
   {
@@ -275,6 +286,70 @@ function postComment(issueNumber, bodyText, dedupeMarker) {
   }
 }
 
+function getMissingFormHeadings(sections) {
+  const safeSections = sections || {};
+  return REQUIRED_FORM_HEADINGS.filter((heading) => {
+    const val = safeSections[heading];
+    return typeof val !== "string" || val.trim() === "";
+  });
+}
+
+function postFormatGuide(issueNumber, missingHeadings) {
+  const labelRes = run("gh", [
+    "label",
+    "create",
+    NEEDS_FORMAT_LABEL,
+    "--color",
+    "FBCA04",
+    "--description",
+    "Submission missing required issue form fields",
+    "--force",
+  ]);
+  if (labelRes.status !== 0) {
+    console.warn(`Could not ensure label ${NEEDS_FORMAT_LABEL}: ${labelRes.stderr.trim()}`);
+  }
+  const editRes = run("gh", ["issue", "edit", String(issueNumber), "--add-label", NEEDS_FORMAT_LABEL]);
+  if (editRes.status !== 0) {
+    console.warn(`Could not add label ${NEEDS_FORMAT_LABEL} to #${issueNumber}: ${editRes.stderr.trim()}`);
+  }
+
+  const lines = [
+    "Thanks for reaching out! 👋",
+    "",
+    "If you are submitting a new tool, our automated workflow requires the structured **Submit a Tool** form (including the submission policy confirmation).",
+  ];
+  if (Array.isArray(missingHeadings) && missingHeadings.length > 0) {
+    lines.push("", `Missing or empty required form fields: ${missingHeadings.map((h) => `\`${h}\``).join(", ")}.`);
+  }
+  lines.push(
+    "",
+    "Please resubmit using one of these links:",
+    "- **GitHub Issue Form:** https://github.com/raihaninfo/toolvane/issues/new?template=submit-tool.yml",
+    "- **Interactive Web Builder:** https://vane.toolsaid.com/submit/",
+    "- **Editorial Guidelines:** https://vane.toolsaid.com/terms/",
+    "",
+    "If this issue is a bug report or listing update rather than a new tool submission, a maintainer will follow up shortly."
+  );
+
+  postComment(issueNumber, lines.join("\n"), "template=submit-tool.yml");
+}
+
+function runFormatGuard() {
+  const issueNum = Number(process.env.EVENT_ISSUE_NUMBER);
+  if (!Number.isInteger(issueNum) || issueNum <= 0) {
+    console.log("No valid issue number provided for format-guard.");
+    return;
+  }
+  const parsed = parseIssueBody(process.env.EVENT_ISSUE_BODY || "");
+  const missingHeadings = getMissingFormHeadings(parsed.sections);
+  if (missingHeadings.length === 0) {
+    console.log(`Issue #${issueNum} already includes all required form headings.`);
+    return;
+  }
+  console.log(`Issue #${issueNum} is missing required form headings (${missingHeadings.join(", ")}). Posting format guide.`);
+  postFormatGuide(issueNum, []);
+}
+
 function ensureLabelExists() {
   const res = run("gh", [
     "label",
@@ -360,6 +435,13 @@ async function processIssue(issue) {
   run("gh", ["issue", "edit", String(issueNum), "--add-label", LABEL_NAME]);
 
   const parsed = parseIssueBody(issue.body);
+  const missingHeadings = getMissingFormHeadings(parsed.sections);
+  if (missingHeadings.length > 0) {
+    const errMsg = `Missing required form fields: ${missingHeadings.join(", ")}.`;
+    console.warn(`Issue #${issueNum} needs format: ${errMsg}`);
+    postFormatGuide(issueNum, missingHeadings);
+    return { status: "needs-format", issueNum, error: errMsg };
+  }
   const { name, slug, url, repoUrl, verifyRequested, payload } = parsed;
 
   const policyCheck = checkPolicyCompliance(parsed);
@@ -505,6 +587,10 @@ async function processIssue(issue) {
 }
 
 async function main() {
+  if ((process.env.EVENT_MODE || "") === "format-guard") {
+    runFormatGuard();
+    return;
+  }
   ensureLabelExists();
   const issues = resolveTargetIssues();
   if (issues.length === 0) {
@@ -537,7 +623,7 @@ async function main() {
   }
 }
 
-module.exports = { parseIssueBody, checkPolicyCompliance, containsToolVaneBacklink };
+module.exports = { parseIssueBody, getMissingFormHeadings, checkPolicyCompliance, containsToolVaneBacklink };
 
 if (require.main === module) {
   main().catch((err) => {

@@ -81,14 +81,14 @@ Want to list your tool? Use the interactive generator at [vane.toolsaid.com/subm
 
 <!-- TOOLVANE:CATALOG:START -->
 
-**125 curated tools** across **9 categories** and **7 curated stacks** — explore interactively at [vane.toolsaid.com](https://vane.toolsaid.com).
+**126 curated tools** across **9 categories** and **7 curated stacks** — explore interactively at [vane.toolsaid.com](https://vane.toolsaid.com).
 
 Quick links: [Open Source](https://vane.toolsaid.com/open-source/) · [Free Tools](https://vane.toolsaid.com/free/) · [Stacks](https://vane.toolsaid.com/stacks/) · [Alternatives](https://vane.toolsaid.com/alternatives/) · [Compare](https://vane.toolsaid.com/compare/) · [Tags](https://vane.toolsaid.com/tags/) · [Changelog](https://vane.toolsaid.com/changelog/) · [Submit a Tool](https://vane.toolsaid.com/submit/)
 
 _Click any category below to expand its tools._
 
 <details>
-<summary><strong>AI &amp; ML</strong> (15 tools) &middot; <a href="https://vane.toolsaid.com/category/ai-ml/">Browse on ToolVane</a></summary>
+<summary><strong>AI &amp; ML</strong> (16 tools) &middot; <a href="https://vane.toolsaid.com/category/ai-ml/">Browse on ToolVane</a></summary>
 
 - **[Aider](https://aider.chat)** — Terminal AI pair programmer that edits local Git repositories and commits clean diffs. (Open Source · ★ 50.5k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/aider/)
 - **[AnythingLLM](https://anythingllm.com)** — All-in-one desktop and self-hosted AI workspace for private RAG document chat and agents. (Open Source · ★ 69.4k · MIT) · [details](https://vane.toolsaid.com/tool/anythingllm/)
@@ -102,6 +102,7 @@ _Click any category below to expand its tools._
 - **[LM Studio](https://lmstudio.ai)** — Discover, download, and run local LLMs on your desktop with a clean offline GUI. (Free) · [details](https://vane.toolsaid.com/tool/lm-studio/)
 - **[Ollama](https://ollama.com)** — Run open-weight large language models locally on macOS, Linux, and Windows via CLI. (Open Source · ★ 191k · MIT) · [details](https://vane.toolsaid.com/tool/ollama/)
 - **[Open WebUI](https://openwebui.com)** — Extensible, self-hosted AI chat interface supporting Ollama and OpenAI-compatible APIs. (Open Source · ★ 161k) · [details](https://vane.toolsaid.com/tool/open-webui/)
+- **[ReMynd](https://remyndai.com)** — Local photographic memory for your Mac and AI agents with private on-device capture and MCP support. (Freemium) · [details](https://vane.toolsaid.com/tool/remynd/)
 - **[SpokesX](https://www.spokesx.com)** — AI video creation and marketing workspace with reusable AIGC spokesperson actors, dual creation modes, upfront credit quotes, and pre-publish review. (Paid) · [details](https://vane.toolsaid.com/tool/spokesx/)
 - **[vLLM](https://docs.vllm.ai)** — High-throughput, memory-efficient inference engine for serving open-weight LLMs. (Open Source · ★ 99.1k · Apache-2.0) · [details](https://vane.toolsaid.com/tool/vllm/)
 - **[Web2MD](https://web2md.org)** — Turn any webpage into clean Markdown for ChatGPT, Claude and Cursor (Freemium) · [details](https://vane.toolsaid.com/tool/web2md/)

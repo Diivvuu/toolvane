@@ -53,3 +53,32 @@ jobs:
           EVENT_ISSUE_TITLE: ${{ github.event.issue.title }}
           EVENT_ISSUE_BODY: ${{ github.event.issue.body }}
         run: node .github/scripts/issue-to-pr.js
+
+  format-guard:
+    if: >
+      github.event_name == 'issues' &&
+      github.event.action == 'opened' &&
+      !contains(github.event.issue.labels.*.name, 'tool-submission') &&
+      !contains(github.event.issue.labels.*.name, 'maintenance') &&
+      !startsWith(github.event.issue.title, '[Tool]:') &&
+      !startsWith(github.event.issue.title, '[Update]:') &&
+      github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Guide unformatted issue to structured form
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_MODE: format-guard
+          EVENT_ISSUE_NUMBER: ${{ github.event.issue.number }}
+          EVENT_ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          EVENT_ISSUE_TITLE: ${{ github.event.issue.title }}
+          EVENT_ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node .github/scripts/issue-to-pr.js

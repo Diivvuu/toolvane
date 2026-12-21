@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Interactive Tool Submission Builder (Web UI)
+    url: https://vane.toolsaid.com/submit/
+    about: Build a validated tool submission with live preview and one-click GitHub form prefill.
+  - name: Editorial Guidelines & Terms
+    url: https://vane.toolsaid.com/terms/
+    about: Review ToolVane's inclusion criteria before submitting a tool.
+  - name: Contact / Listing Removal
+    url: https://vane.toolsaid.com/contact/
+    about: Contact the maintainers directly regarding listing edits or removal requests.
