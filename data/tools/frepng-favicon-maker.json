@@ -1,0 +1,20 @@
+{
+  "name": "FREPNG Favicon Maker",
+  "slug": "frepng-favicon-maker",
+  "url": "https://frepng.com/tools/favicon-maker/",
+  "tagline": "Create favicon and web app icon packs from images or text directly in your browser.",
+  "description": "FREPNG Favicon Maker is a free browser-based utility for web developers and designers. Generate icons from a logo image or text, adjust the icon shape, preview the result, and download an ICO, PNG icons, a web manifest and integration code together in a ZIP. Image processing happens locally without uploading the image. Submitted by the FREPNG team.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "favicon",
+    "web development",
+    "icons",
+    "browser-based",
+    "privacy"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-21"
+}
