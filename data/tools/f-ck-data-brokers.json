@@ -1,0 +1,15 @@
+{
+  "name": "F*ck Data Brokers",
+  "slug": "f-ck-data-brokers",
+  "url": "https://databrokers.dev/",
+  "tagline": "Local-first Python app and MCP server for preparing data-broker access, deletion, and opt-out requests.",
+  "description": "MIT-licensed Python CLI, desktop workflow, and local MCP server for preparing and tracking data-access, deletion, and opt-out requests. It uses official state-registry and reviewed broker records, runs on Windows, macOS, and Linux, and supports manual submission or optional mail integrations. Message acceptance is not proof of delivery or deletion, and removal is not guaranteed.",
+  "category": "Security & Privacy",
+  "pricing": "Open Source",
+  "open_source": true,
+  "repo_url": "https://github.com/gary23w/f-ck_data_brokers",
+  "tags": ["privacy", "data-brokers", "local-first", "cli", "mcp", "python"],
+  "alternatives_to": ["DeleteMe", "Incogni", "Optery", "Privacy Bee"],
+  "featured": false,
+  "submitted_at": "2026-12-20"
+}
