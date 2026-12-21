@@ -1,0 +1,14 @@
+{
+  "name": "Small Biz Pricing Tools",
+  "slug": "small-biz-pricing-tools",
+  "url": "https://dotorymook-studio.github.io/small-biz-pricing-tools/",
+  "tagline": "38 free pricing, profit and tax calculators for US service businesses.",
+  "description": "Small Biz Pricing Tools is a free set of 38 browser-based calculators for US service businesses — house cleaning, pet grooming, handyman, Airbnb hosts, lawn care, auto detailing, HVAC, roofing, landscaping and more. Each calculator shows the full cost breakdown and returns a floor price, a suggested quote, profit per hour and a break-even point. It also includes a free invoice and estimate generator, a US quarterly tax calculator and 37 free how-to guides. No signup, no email, no ads and nothing stored on a server — every calculation runs in the browser.",
+  "category": "Productivity",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": ["calculator", "pricing", "small-business", "invoice", "tax", "freelance"],
+  "featured": false,
+  "submitted_at": "2026-12-21"
+}
