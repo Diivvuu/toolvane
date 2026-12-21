@@ -1,0 +1,20 @@
+{
+  "name": "B2B Influencers",
+  "slug": "b2b-influencers",
+  "url": "https://b2binfluencer.marketing/",
+  "tagline": "Research B2B creators, newsletters and podcasts by topic and compare published sponsorship rates.",
+  "description": "Marketing teams can check which brands appear in a newsletter, podcast or social feed before building a shortlist. The sponsorship index counts brand appearances, including unpaid partnerships. The pricing report compares asking prices per placement. Search is free, and a monitoring subscription adds weekly competitor alerts.",
+  "category": "Analytics",
+  "pricing": "Freemium",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "analytics",
+    "marketing",
+    "podcasts",
+    "newsletters",
+    "creator research"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-21"
+}
