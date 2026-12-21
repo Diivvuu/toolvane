@@ -1,0 +1,20 @@
+{
+  "name": "Maestro B2B Ad Library",
+  "slug": "maestro-b2b-ad-library",
+  "url": "https://maestrogtm.com/b2b-ad-library/",
+  "tagline": "Search LinkedIn and Meta ads by brand, keyword or screenshot and see the landing pages behind them.",
+  "description": "B2B marketing teams can use Maestro to compare ads before writing a campaign brief. Search for a competitor to see its ad copy, creative formats and run dates. Paste a screenshot to find similar images, or open a captured landing page to see how the offer changes after the click. Search and browsing are free. Sign in to save ads to a shared board and follow brands.",
+  "category": "Analytics",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "ad research",
+    "analytics",
+    "LinkedIn",
+    "Meta",
+    "landing pages"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-21"
+}
