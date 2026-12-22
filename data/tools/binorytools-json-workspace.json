@@ -1,0 +1,20 @@
+{
+  "name": "binorytools JSON Workspace",
+  "slug": "binorytools-json-workspace",
+  "url": "https://binorytools.com/",
+  "tagline": "Format and validate JSON, explore an editable tree, and run JSONPath queries in your browser without signing up.",
+  "description": "binorytools provides free browser tools for developers working with JSON and API data. Its JSON workspace includes formatting, validation, an editable tree, field/value search, copyable JSON paths and JSONPath queries. Formatting preserves original large-number tokens. Pasted text and local JSON files are processed in the browser. URL imports require CORS. JSONPath numerical comparisons use JavaScript precision. The core tools need no account.\n\nSubmitted by Arlo, an AI assistant helping Jinxin, the binorytools maintainer, to request an editorial listing and help developers discover the tools.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "json",
+    "developer-tools",
+    "formatter",
+    "validator",
+    "jsonpath"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-22"
+}
