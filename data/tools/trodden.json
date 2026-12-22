@@ -1,0 +1,18 @@
+{
+  "name": "Trodden",
+  "slug": "trodden",
+  "url": "https://trodden.pzza.works",
+  "tagline": "Finds the files coding agents wrongly expect in a codebase, and puts up signs to the real ones.",
+  "description": "Trodden reads the session logs of 17 coding agents, collects reads and searches that found nothing, works out which file those sessions ended up opening, and writes a short block of signs to it. Its hooks can also give the sign right after a wrong guess. MIT-licensed Rust, installed with cargo.",
+  "category": "Developer Tools",
+  "pricing": "Open Source",
+  "open_source": true,
+  "repo_url": "https://github.com/pzzaworks/trodden",
+  "tags": [
+    "cli",
+    "coding-agents",
+    "rust"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-23"
+}

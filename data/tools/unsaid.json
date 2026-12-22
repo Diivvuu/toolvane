@@ -1,0 +1,18 @@
+{
+  "name": "Unsaid",
+  "slug": "unsaid",
+  "url": "https://unsaid.pzza.works",
+  "tagline": "Gives one prompt to several coding agents and finds the decisions it left open.",
+  "description": "Unsaid runs one prompt in separate copies of the repository with 28 supported agent CLIs, or any command that takes a prompt, and shows where the results differ and what they all assumed. unsaid plan asks only for the decisions, without having the code written. MIT-licensed Rust, installed with cargo.",
+  "category": "Developer Tools",
+  "pricing": "Open Source",
+  "open_source": true,
+  "repo_url": "https://github.com/pzzaworks/unsaid",
+  "tags": [
+    "cli",
+    "coding-agents",
+    "prompts"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-23"
+}

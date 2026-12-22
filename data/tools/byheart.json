@@ -1,0 +1,18 @@
+{
+  "name": "Byheart",
+  "slug": "byheart",
+  "url": "https://byheart.pzza.works",
+  "tagline": "Tells code a coding agent looked up from code it wrote from memory, and checks the memory.",
+  "description": "Byheart compares the code an agent wrote with everything it had read before that point. What it never looked up is checked against the packages on disk, down to the import path. It runs as a report, or as a hook that warns the agent. MIT-licensed Rust, installed with cargo.",
+  "category": "Developer Tools",
+  "pricing": "Open Source",
+  "open_source": true,
+  "repo_url": "https://github.com/pzzaworks/byheart",
+  "tags": [
+    "cli",
+    "coding-agents",
+    "code-review"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-23"
+}
