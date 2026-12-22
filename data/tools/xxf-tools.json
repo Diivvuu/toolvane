@@ -1,0 +1,20 @@
+{
+  "name": "XXF Tools",
+  "slug": "xxf-tools",
+  "url": "https://xxf.app/",
+  "tagline": "Format JSON without rounding large IDs, compare API responses and package MP4 videos for HLS in your browser.",
+  "description": "XXF Tools is a free browser toolbox for developers working with API data, images and video. The JSON formatter has a whitespace-only mode that retains large integer literals, repeated keys and escape sequences. Other tools compare JSON documents, convert Java properties to YAML and generate TypeScript interfaces from sample data. For video, the MP4 converter creates an M3U8 playlist and TS segments that can be downloaded together. Each tool includes a worked example and notes on limitations. No account is needed. File conversions run locally, while network tools such as the redirect checker make requests.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "json",
+    "developer-tools",
+    "data-conversion",
+    "hls",
+    "typescript"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-22"
+}
