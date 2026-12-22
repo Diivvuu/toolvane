@@ -1,0 +1,18 @@
+{
+  "name": "Adun",
+  "slug": "adun",
+  "url": "https://adun.dev/",
+  "tagline": "Adun is an AI tutor that checks your reasoning and gives you a new problem to solve on your own.",
+  "description": "Adun plans lessons around your goals and what you already know. If you're learning SQL, you can ask why a query counts one shipping fee twice. Joining an order to two parcels puts the fee on both rows. Group the parcels by order ID before joining, then try an order with no parcels. A LEFT JOIN from orders keeps that order in the total. After you register and sign in on the web, you can send 4 free messages per account. To continue, pay for Adun and connect a model provider separately.",
+  "category": "Education",
+  "pricing": "Paid",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "ai-tutor",
+    "self-study",
+    "practice"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-21"
+}
