@@ -1,0 +1,20 @@
+{
+  "name": "DevPocketKnife",
+  "slug": "devpocketknife",
+  "url": "https://devpocketknife.com/",
+  "tagline": "Free online tools for JSON, code, text, images and PDFs, with no sign-up.",
+  "description": "DevPocketKnife is a free collection of browser tools for developers and everyday work. Developers can format and validate JSON, test regular expressions, decode JWTs, encode Base64, build cron schedules and check color contrast. There are also image and PDF tools, text tools, unit converters, timers and everyday calculators, including loan and mortgage calculators (calculators only, no financial services). Files are processed in the browser and are not uploaded. A few network tools, such as DNS lookup, send the domain you type to a lookup service. No account is needed. The site is not open source and is supported by ads.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "json",
+    "developer-tools",
+    "converters",
+    "image-tools",
+    "pdf"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-22"
+}
