@@ -1,0 +1,21 @@
+{
+  "name": "Buidl Now!",
+  "slug": "buidl-now",
+  "url": "https://buidlnow.com",
+  "tagline": "109 free developer tools that run in your browser: converters, encoders, formatters, generators and text helpers.",
+  "description": "Buidl Now! is an open-source (MIT) collection of 109 browser-based utilities for developers. It covers JSON and other formatters, Base64 and other encoders, unit and data converters, generators, and text and network helpers, plus reference utilities for smart contract developers such as ABI encoding and function selectors. Inputs are processed client-side except for a few tools that need a network lookup, which are documented in the README. No account is required, and every tool has a written guide and FAQ in 13 languages.",
+  "category": "Developer Tools",
+  "pricing": "Free",
+  "open_source": true,
+  "repo_url": "https://github.com/pzzaworks/buidl-now",
+  "tags": [
+    "formatter",
+    "encoder",
+    "converter",
+    "json",
+    "browser",
+    "open-source"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-22"
+}
