@@ -1,0 +1,24 @@
+{
+  "name": "Free Custom Domain Email",
+  "slug": "free-custom-domain-email",
+  "url": "https://freecustomdomain.email/",
+  "tagline": "Hosted email for a domain you already own.",
+  "description": "Freemail provides separate email inboxes for freelancers, independent makers and small teams using their own domain. The public beta includes one domain, up to 10 mailboxes and 500 MB of shared storage. Users can read and send mail in a browser or use compatible IMAP and SMTP clients. Setup requires control of the domain's DNS records. Beta sign-up is limited.",
+  "category": "Productivity",
+  "pricing": "Free",
+  "open_source": false,
+  "tags": [
+    "email hosting",
+    "custom domain",
+    "webmail",
+    "imap",
+    "smtp"
+  ],
+  "alternatives_to": [
+    "Zoho Mail",
+    "Migadu",
+    "Purelymail"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-23"
+}
