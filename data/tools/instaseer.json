@@ -1,0 +1,19 @@
+{
+  "name": "Instaseer",
+  "slug": "instaseer",
+  "url": "https://www.instaseer.com/",
+  "tagline": "Compare public Instagram accounts using dated reports and links to the original posts.",
+  "description": "Instaseer helps marketers review how brands use Instagram. Select public accounts, compare posting cadence and content formats, and inspect the posts behind engagement figures. Saved reports can also be read in an AI assistant through an authorized MCP connection.",
+  "category": "Analytics",
+  "pricing": "Freemium",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "instagram",
+    "analytics",
+    "social media",
+    "competitor research"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-23"
+}
