@@ -1,12 +1,17 @@
 {
+  "cutpath": {
+    "verified": true,
+    "source": "website",
+    "checked_at": "2026-12-23"
+  },
   "seotyde": {
     "verified": true,
     "source": "website",
-    "checked_at": "2026-12-21"
+    "checked_at": "2026-12-23"
   },
   "toolsaid-typing": {
     "verified": true,
     "source": "website",
-    "checked_at": "2026-12-21"
+    "checked_at": "2026-12-23"
   }
 }
