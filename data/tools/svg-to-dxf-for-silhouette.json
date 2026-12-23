@@ -1,0 +1,13 @@
+{
+  "name": "SVG to DXF for Silhouette",
+  "slug": "svg-to-dxf-for-silhouette",
+  "url": "https://rel8ble.github.io/cutpath/svg-to-dxf-for-silhouette/",
+  "tagline": "Convert an SVG cut file to DXF for Silhouette Studio Basic Edition, in your browser, free.",
+  "description": "Silhouette Studio Basic Edition opens DXF files but not SVG. This converter previews the cut lines, lets you keep only the colors you want, sets the finished width in inches and saves a DXF. It warns about live text, linked pictures, clipping and masks, which do not carry over. Curves are saved as short straight lines and overlapping shapes are not welded. The file is processed on your device, with no account and no export limit. Made by CutPath. Not affiliated with Silhouette America.",
+  "category": "Design",
+  "pricing": "Free",
+  "open_source": false,
+  "tags": ["svg", "dxf", "converter", "silhouette", "vector"],
+  "featured": false,
+  "submitted_at": "2026-12-22"
+}
