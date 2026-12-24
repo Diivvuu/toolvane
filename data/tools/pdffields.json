@@ -1,0 +1,29 @@
+{
+  "name": "PDFFields",
+  "slug": "pdffields",
+  "url": "https://www.pdffields.com/",
+  "tagline": "151 browser-local PDF, document & accounting tools that run 100% in browser RAM with 0 KB uploaded",
+  "description": "PDFFields is a privacy-first suite of 151 browser-local PDF, document, and bookkeeping utilities (including Fill & Sign, Redaction Checker, Bank Statement PDF to QBO/CSV/Excel, vCard to CSV, Compare PDF, Darken PDF, Flatten, and Bates Numbering). Every tool runs directly in your browser with zero file uploads to remote servers. Try free on your own files with no signup; Solo starts at $4.99/mo or $39/yr and Pro at $19/mo or $119/yr, with 1-click cancel and a 14-day full refund.",
+  "category": "Productivity",
+  "pricing": "Freemium",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "pdf",
+    "privacy",
+    "document-tools",
+    "accounting",
+    "browser-local",
+    "bookkeeping"
+  ],
+  "alternatives_to": [
+    "Adobe Acrobat",
+    "Smallpdf",
+    "iLovePDF",
+    "DocuSign",
+    "PDFfiller",
+    "DocuClipper"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-23"
+}
