@@ -1,0 +1,13 @@
+{
+  "name": "Stencil Maker with Bridges",
+  "slug": "stencil-maker-with-bridges",
+  "url": "https://rel8ble.github.io/cutpath/stencil-svg-for-cricut/",
+  "tagline": "Turn text or a picture into a stencil with bridges added, and save it as SVG or DXF, free.",
+  "description": "In a cut stencil the middle of letters like O, A and D falls out. This page finds each loose piece, adds bridges that hold it in place, and shows them in the preview. You set the finished width and bridge width in inches, then download an SVG for Cricut or a DXF for Silhouette. It works on typed text and on high-contrast pictures. Everything runs on your device, with no account and no export limit. Made by CutPath. Not affiliated with Cricut or Silhouette America.",
+  "category": "Design",
+  "pricing": "Free",
+  "open_source": false,
+  "tags": ["stencil", "svg", "dxf", "cricut", "crafts"],
+  "featured": false,
+  "submitted_at": "2026-12-24"
+}
