@@ -1,0 +1,19 @@
+{
+  "name": "PageSnapshot",
+  "slug": "pagesnapshot",
+  "url": "https://pagesnapshot.com/",
+  "tagline": "Capture a full webpage or a specific viewport as PNG or JPEG with an HTTP request.",
+  "description": "PageSnapshot helps developers and maintenance teams collect screenshots for release checks and client reports. Set the viewport width and height, choose full-page or viewport capture, and adjust the wait for JavaScript. A separate endpoint reads page metadata. The free plan includes 500 screenshots per month. An API key is required.",
+  "category": "Developer Tools",
+  "pricing": "Freemium",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "screenshot",
+    "api",
+    "web-development",
+    "testing"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-24"
+}
