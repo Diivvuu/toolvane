@@ -1,0 +1,13 @@
+{
+  "name": "Improvado AI Agent",
+  "slug": "improvado-ai-agent",
+  "url": "https://improvado.io/products/ai-agent",
+  "tagline": "Ask questions about connected marketing data and compare campaign performance.",
+  "description": "Marketing teams can use Improvado AI Agent to ask plain-English questions about data from sources such as Google Ads, Meta Ads, and GA4. For example, compare spend and conversion costs across channels or investigate a change in campaign performance. Available data depends on the sources connected to the workspace.",
+  "category": "AI & ML",
+  "pricing": "Paid",
+  "open_source": false,
+  "tags": ["marketing analytics", "reporting", "paid media", "AI agent"],
+  "featured": false,
+  "submitted_at": "2026-12-23"
+}
