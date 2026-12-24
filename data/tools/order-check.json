@@ -1,0 +1,20 @@
+{
+  "name": "Order Check",
+  "slug": "order-check",
+  "url": "https://lz020316.github.io/order-check/",
+  "tagline": "Find missing and extra items in split shipments even when the total item counts match.",
+  "description": "A packing list and an order sheet can both say 40 units while the wrong items go out. Try the built-in example and select To review to see four discrepancies. For your own check, paste two tables or open CSV files. Order Check adds split shipments by order number and SKU, shows the source rows behind each difference and exports a CSV for the packing team. It runs in English or Chinese in your browser without an account or file uploads.",
+  "category": "Productivity",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "csv",
+    "ecommerce",
+    "order fulfillment",
+    "shipping",
+    "spreadsheet"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-24"
+}
