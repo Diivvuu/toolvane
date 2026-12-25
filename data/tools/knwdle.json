@@ -1,0 +1,19 @@
+{
+  "name": "Knwdle",
+  "slug": "knwdle",
+  "url": "https://knwdle.com",
+  "tagline": "Free college search and grade, CGPA and attendance calculators for students in India and the US.",
+  "description": "Knwdle helps students compare colleges and check their own numbers. You can search colleges in India and the US, sort tables such as acceptance rates and NIRF ranks, and see where each figure comes from. The calculators cover weighted grades, GPA, CGPA to percentage, attendance and percentile to rank. Everything listed here works in the browser, is free, and needs no account.",
+  "category": "Education",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "college-search",
+    "grade-calculator",
+    "cgpa",
+    "students"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-25"
+}
